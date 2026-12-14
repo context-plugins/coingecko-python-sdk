@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -16,9 +17,9 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.order7 import Order7OrStr
-from ..models.nftdata import Nftdata
-from ..models.nfts_list import NftsList
+from ..models.enums.order_nfts_list import OrderNftsListOrStr
+from ..models.nf_ts_list import NfTsList
+from ..models.nft_data import NftData
 from ..server.server import Server
 
 
@@ -32,7 +33,7 @@ class Nfts:
         asset_platform_id: str = "ethereum",
         contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Nftdata:
+    ) -> NftData:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address
         and respective asset platform
 
@@ -53,7 +54,7 @@ class Nfts:
             ),
         )
 
-    def nfts_id(self, *, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> Nftdata:
+    def nfts_id(self, *, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> NftData:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID
 
         Args:
@@ -71,11 +72,11 @@ class Nfts:
     def nfts_list(
         self,
         *,
-        order: Order7OrStr | None = None,
+        order: OrderNftsListOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[NftsList]:
+    ) -> list[NfTsList]:
         """To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko
 
         Args:
@@ -110,8 +111,8 @@ class AsyncNfts:
         *,
         asset_platform_id: str = "ethereum",
         contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> Nftdata:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> NftData:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address
         and respective asset platform
 
@@ -133,8 +134,8 @@ class AsyncNfts:
         )
 
     async def nfts_id(
-        self, *, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None
-    ) -> Nftdata:
+        self, *, id_: str = "pudgy-penguins", request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> NftData:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID
 
         Args:
@@ -152,11 +153,11 @@ class AsyncNfts:
     async def nfts_list(
         self,
         *,
-        order: Order7OrStr | None = None,
+        order: OrderNftsListOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[NftsList]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[NfTsList]:
         """To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko
 
         Args:
@@ -189,7 +190,7 @@ class NftsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         asset_platform_id: str = "ethereum",
         contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Nftdata, RawError]:
+    ) -> ApiResult[NftData, RawError]:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address
         and respective asset platform
 
@@ -205,17 +206,18 @@ class NftsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/nfts/{asset_platform_id}/contract/{contract_address}"),
             path_params=[
-                param[str]("asset_platform_id", asset_platform_id), param[str]("contract_address", contract_address)
+                param[str]("asset_platform_id", asset_platform_id),
+                param[str]("contract_address", contract_address),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=json_decoder[Nftdata],
+            decoder=json_decoder[NftData],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def nfts_id(
         self, *, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Nftdata, RawError]:
+    ) -> ApiResult[NftData, RawError]:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID
 
         Args:
@@ -230,7 +232,7 @@ class NftsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/nfts/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=json_decoder[Nftdata],
+            decoder=json_decoder[NftData],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -238,11 +240,11 @@ class NftsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nfts_list(
         self,
         *,
-        order: Order7OrStr | None = None,
+        order: OrderNftsListOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[NftsList], RawError]:
+    ) -> ApiResult[list[NfTsList], RawError]:
         """To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko
 
         Args:
@@ -258,12 +260,12 @@ class NftsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/nfts/list"),
             query_params=[
-                param[Order7OrStr | None]("order", order),
+                param[OrderNftsListOrStr | None]("order", order),
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=json_decoder[list[NftsList]],
+            decoder=json_decoder[list[NfTsList]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -275,8 +277,8 @@ class AsyncNftsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         *,
         asset_platform_id: str = "ethereum",
         contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Nftdata, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[NftData, RawError]:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address
         and respective asset platform
 
@@ -292,17 +294,18 @@ class AsyncNftsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             http_method="GET",
             url_template=self._server.default("/nfts/{asset_platform_id}/contract/{contract_address}"),
             path_params=[
-                param[str]("asset_platform_id", asset_platform_id), param[str]("contract_address", contract_address)
+                param[str]("asset_platform_id", asset_platform_id),
+                param[str]("contract_address", contract_address),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=async_json_decoder[Nftdata],
+            decoder=async_json_decoder[NftData],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def nfts_id(
-        self, *, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Nftdata, RawError]:
+        self, *, id_: str = "pudgy-penguins", request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[NftData, RawError]:
         """To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID
 
         Args:
@@ -317,7 +320,7 @@ class AsyncNftsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/nfts/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=async_json_decoder[Nftdata],
+            decoder=async_json_decoder[NftData],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -325,11 +328,11 @@ class AsyncNftsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
     async def nfts_list(
         self,
         *,
-        order: Order7OrStr | None = None,
+        order: OrderNftsListOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[NftsList], RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[NfTsList], RawError]:
         """To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko
 
         Args:
@@ -345,12 +348,12 @@ class AsyncNftsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             http_method="GET",
             url_template=self._server.default("/nfts/list"),
             query_params=[
-                param[Order7OrStr | None]("order", order),
+                param[OrderNftsListOrStr | None]("order", order),
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=async_json_decoder[list[NftsList]],
+            decoder=async_json_decoder[list[NfTsList]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

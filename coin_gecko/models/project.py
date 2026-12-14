@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .image4 import Image4, Image4Dict
+from .image_project import ImageProject, ImageProjectDict
 
 
 class Project(SdkBaseModel):
@@ -19,7 +19,7 @@ class Project(SdkBaseModel):
     name: Optional[str] = UNSET
     """Project name"""
 
-    image: Optional[Image4] = UNSET
+    image: Optional[ImageProject] = UNSET
     """Project image URLs"""
 
 
@@ -27,4 +27,4 @@ class ProjectDict(TypedDict):
     type_: NotRequired[str]
     id: NotRequired[str]
     name: NotRequired[str]
-    image: NotRequired[Image4Dict]
+    image: NotRequired[ImageProjectDict]

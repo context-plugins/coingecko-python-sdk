@@ -3,18 +3,18 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .category2 import Category2, Category2Dict
-from .coin1 import Coin1, Coin1Dict
-from .nft1 import Nft1, Nft1Dict
+from .category_trending_search import CategoryTrendingSearch, CategoryTrendingSearchDict
+from .coin_trending_search import CoinTrendingSearch, CoinTrendingSearchDict
+from .nft_trending_search import NftTrendingSearch, NftTrendingSearchDict
 
 
 class TrendingSearch(SdkBaseModel):
-    coins: list[Coin1]
-    nfts: list[Nft1]
-    categories: list[Category2]
+    coins: list[CoinTrendingSearch]
+    nfts: list[NftTrendingSearch]
+    categories: list[CategoryTrendingSearch]
 
 
 class TrendingSearchDict(TypedDict):
-    coins: list[Coin1Dict]
-    nfts: list[Nft1Dict]
-    categories: list[Category2Dict]
+    coins: list[CoinTrendingSearchDict]
+    nfts: list[NftTrendingSearchDict]
+    categories: list[CategoryTrendingSearchDict]

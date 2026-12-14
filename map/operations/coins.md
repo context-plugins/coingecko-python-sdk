@@ -4,22 +4,22 @@
 
 Accessor: `client.coins` · Source: `coin_gecko/apis/coins.py` · 13 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.coins.coins_categories
 
 - **Route**: `GET /coins/categories`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def coins_categories(*, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def coins_categories(*, order: OrderCoinsCategoriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `order` — query
-- **Returns (parsed)**: `list[Category1]`
-- **Returns (raw)**: `ApiResult[list[Category1], RawError]`
+- **Returns (parsed)**: `list[CategoryCoinsCategories]`
+- **Returns (raw)**: `ApiResult[list[CategoryCoinsCategories], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Order2OrStr` | `coin_gecko/models/enums/order2.py` |
-| `Category1` | `coin_gecko/models/category1.py` |
+| `OrderCoinsCategoriesOrStr` | `coin_gecko/models/enums/order_coins_categories.py` |
+| `CategoryCoinsCategories` | `coin_gecko/models/category_coins_categories.py` |
 
 ### client.coins.coins_categories_list
 
@@ -127,7 +127,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /coins/{id}/tickers`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: Order1OrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: OrderCoinsIdTickersOrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `id_` — path `id` · `exchange_ids` — query · `include_exchange_logo` — query · `page` — query · `order` — query · `depth` — query · `dex_pair_format` — query
 - **Returns (parsed)**: `CoinsIdTickers`
 - **Returns (raw)**: `ApiResult[CoinsIdTickers, RawError]`
@@ -135,7 +135,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Order1OrStr` | `coin_gecko/models/enums/order1.py` |
+| `OrderCoinsIdTickersOrStr` | `coin_gecko/models/enums/order_coins_id_tickers.py` |
 | `DexPairFormatOrStr` | `coin_gecko/models/enums/dex_pair_format.py` |
 | `CoinsIdTickers` | `coin_gecko/models/coins_id_tickers.py` |
 

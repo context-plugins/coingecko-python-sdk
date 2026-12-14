@@ -4,8 +4,8 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .attributes9 import Attributes9, Attributes9Dict
-from .relationships3 import Relationships3, Relationships3Dict
+from .attributes_token_item import AttributesTokenItem, AttributesTokenItemDict
+from .relationships_token_item import RelationshipsTokenItem, RelationshipsTokenItemDict
 
 
 class TokenItem(SdkBaseModel):
@@ -15,12 +15,12 @@ class TokenItem(SdkBaseModel):
     type_: str = Field(alias="type")
     """Resource type"""
 
-    attributes: Attributes9
-    relationships: Relationships3
+    attributes: AttributesTokenItem
+    relationships: RelationshipsTokenItem
 
 
 class TokenItemDict(TypedDict):
     id: str
     type_: str
-    attributes: Attributes9Dict
-    relationships: Relationships3Dict
+    attributes: AttributesTokenItemDict
+    relationships: RelationshipsTokenItemDict

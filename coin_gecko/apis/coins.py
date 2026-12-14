@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -17,7 +18,7 @@ from ..core import (
     unwrap,
 )
 from ..models.categories_list import CategoriesList
-from ..models.category1 import Category1
+from ..models.category_coins_categories import CategoryCoinsCategories
 from ..models.coins_contract_address import CoinsContractAddress
 from ..models.coins_id import CoinsId
 from ..models.coins_id_history import CoinsIdHistory
@@ -31,8 +32,8 @@ from ..models.enums.include_tokens import IncludeTokensOrStr
 from ..models.enums.interval import IntervalOrStr
 from ..models.enums.locale import LocaleOrStr
 from ..models.enums.order import OrderOrStr
-from ..models.enums.order1 import Order1OrStr
-from ..models.enums.order2 import Order2OrStr
+from ..models.enums.order_coins_categories import OrderCoinsCategoriesOrStr
+from ..models.enums.order_coins_id_tickers import OrderCoinsIdTickersOrStr
 from ..models.enums.precision import PrecisionOrStr
 from ..models.enums.status import StatusOrStr
 from ..server.server import Server
@@ -43,8 +44,8 @@ class Coins:
         self._with_raw_response = CoinsWithRawResponse(client, server, auth)
 
     def coins_categories(
-        self, *, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Category1]:
+        self, *, order: OrderCoinsCategoriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> list[CategoryCoinsCategories]:
         """To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko
 
         Args:
@@ -294,7 +295,7 @@ class Coins:
         exchange_ids: str | None = None,
         include_exchange_logo: bool | None = None,
         page: int | None = None,
-        order: Order1OrStr | None = None,
+        order: OrderCoinsIdTickersOrStr | None = None,
         depth: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -518,8 +519,11 @@ class AsyncCoins:
         self._with_raw_response = AsyncCoinsWithRawResponse(client, server, auth)
 
     async def coins_categories(
-        self, *, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Category1]:
+        self,
+        *,
+        order: OrderCoinsCategoriesOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[CategoryCoinsCategories]:
         """To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko
 
         Args:
@@ -535,7 +539,7 @@ class AsyncCoins:
         return unwrap(await self._with_raw_response.coins_categories(order=order, request_options=request_options))
 
     async def coins_categories_list(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[CategoriesList]:
         """To query all the supported coins categories on CoinGecko
 
@@ -555,7 +559,7 @@ class AsyncCoins:
         *,
         id_: str = "ethereum",
         contract_address: str = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsContractAddress:
         """To query all the metadata (image, websites, socials, description, contract address, etc.) and market data
         (price, ATH, exchange tickers, etc.) of a coin based on an asset platform and a particular token contract
@@ -590,7 +594,7 @@ class AsyncCoins:
         sparkline: bool | None = None,
         include_categories_details: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsId:
         """To query all the metadata (image, websites, socials, description, contract address, etc.) and market data
         (price, ATH, exchange tickers, etc.) of a coin based on a particular coin ID
@@ -635,7 +639,7 @@ class AsyncCoins:
         id_: str = "bitcoin",
         date: str = "30-12-2025",
         localization: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsIdHistory:
         """To query the historical data (price, market cap, 24hrs volume, etc.) at a given date for a coin based on a
         particular coin ID
@@ -666,7 +670,7 @@ class AsyncCoins:
         days: str = "1",
         interval: IntervalOrStr | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsMarketChart:
         """To get the historical chart data of a coin including time in UNIX, price, market cap and 24hrs volume based
         on particular coin ID
@@ -704,7 +708,7 @@ class AsyncCoins:
         from_: int = 1767024000,
         to: int = 1777564800,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsMarketChart:
         """To get the historical chart data of a coin within certain time range in UNIX along with price, market cap and
         24hrs volume based on particular coin ID
@@ -741,7 +745,7 @@ class AsyncCoins:
         vs_currency: str = "usd",
         days: DaysOrStr = Days._1,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[list[float]]:
         """To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin ID
 
@@ -771,10 +775,10 @@ class AsyncCoins:
         exchange_ids: str | None = None,
         include_exchange_logo: bool | None = None,
         page: int | None = None,
-        order: Order1OrStr | None = None,
+        order: OrderCoinsIdTickersOrStr | None = None,
         depth: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsIdTickers:
         """To query the coin tickers on both centralized exchange (CEX) and decentralized exchange (DEX) based on a
         particular coin ID
@@ -815,7 +819,7 @@ class AsyncCoins:
         *,
         include_platform: bool | None = None,
         status: StatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[CoinsList]:
         """To query all the supported coins on CoinGecko with coin ID, name and symbol
 
@@ -853,7 +857,7 @@ class AsyncCoins:
         locale: LocaleOrStr | None = None,
         precision: PrecisionOrStr | None = None,
         include_rehypothecated: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[CoinsMarket]:
         """To query all the supported coins with price, market cap, volume and market related data
 
@@ -912,7 +916,7 @@ class AsyncCoins:
         days: str = "1",
         interval: IntervalOrStr | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsMarketChart:
         """To get the historical chart data including time in UNIX, price, market cap and 24hrs volume based on asset
         platform and particular token contract address
@@ -953,7 +957,7 @@ class AsyncCoins:
         from_: int = 1767024000,
         to: int = 1777564800,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsMarketChart:
         """To get the historical chart data within certain time range in UNIX along with price, market cap and 24hrs
         volume based on asset platform and particular token contract address
@@ -992,8 +996,8 @@ class AsyncCoins:
 
 class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def coins_categories(
-        self, *, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Category1], RawError]:
+        self, *, order: OrderCoinsCategoriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[list[CategoryCoinsCategories], RawError]:
         """To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko
 
         Args:
@@ -1006,9 +1010,9 @@ class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/coins/categories"),
-            query_params=[param[Order2OrStr | None]("order", order)],
+            query_params=[param[OrderCoinsCategoriesOrStr | None]("order", order)],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=json_decoder[list[Category1]],
+            decoder=json_decoder[list[CategoryCoinsCategories]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1269,7 +1273,7 @@ class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         exchange_ids: str | None = None,
         include_exchange_logo: bool | None = None,
         page: int | None = None,
-        order: Order1OrStr | None = None,
+        order: OrderCoinsIdTickersOrStr | None = None,
         depth: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -1300,7 +1304,7 @@ class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("exchange_ids", exchange_ids),
                 param[bool | None]("include_exchange_logo", include_exchange_logo),
                 param[int | None]("page", page),
-                param[Order1OrStr | None]("order", order),
+                param[OrderCoinsIdTickersOrStr | None]("order", order),
                 param[bool | None]("depth", depth),
                 param[DexPairFormatOrStr | None]("dex_pair_format", dex_pair_format),
             ],
@@ -1331,7 +1335,8 @@ class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/coins/list"),
             query_params=[
-                param[bool | None]("include_platform", include_platform), param[StatusOrStr | None]("status", status)
+                param[bool | None]("include_platform", include_platform),
+                param[StatusOrStr | None]("status", status),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=json_decoder[list[CoinsList]],
@@ -1495,8 +1500,11 @@ class CoinsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def coins_categories(
-        self, *, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Category1], RawError]:
+        self,
+        *,
+        order: OrderCoinsCategoriesOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[CategoryCoinsCategories], RawError]:
         """To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko
 
         Args:
@@ -1509,15 +1517,15 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/coins/categories"),
-            query_params=[param[Order2OrStr | None]("order", order)],
+            query_params=[param[OrderCoinsCategoriesOrStr | None]("order", order)],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=async_json_decoder[list[Category1]],
+            decoder=async_json_decoder[list[CategoryCoinsCategories]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def coins_categories_list(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[CategoriesList], RawError]:
         """To query all the supported coins categories on CoinGecko
 
@@ -1541,7 +1549,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         *,
         id_: str = "ethereum",
         contract_address: str = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsContractAddress, RawError]:
         """To query all the metadata (image, websites, socials, description, contract address, etc.) and market data
         (price, ATH, exchange tickers, etc.) of a coin based on an asset platform and a particular token contract
@@ -1577,7 +1585,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         sparkline: bool | None = None,
         include_categories_details: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsId, RawError]:
         """To query all the metadata (image, websites, socials, description, contract address, etc.) and market data
         (price, ATH, exchange tickers, etc.) of a coin based on a particular coin ID
@@ -1624,7 +1632,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str = "bitcoin",
         date: str = "30-12-2025",
         localization: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsIdHistory, RawError]:
         """To query the historical data (price, market cap, 24hrs volume, etc.) at a given date for a coin based on a
         particular coin ID
@@ -1657,7 +1665,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         days: str = "1",
         interval: IntervalOrStr | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsMarketChart, RawError]:
         """To get the historical chart data of a coin including time in UNIX, price, market cap and 24hrs volume based
         on particular coin ID
@@ -1697,7 +1705,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         from_: int = 1767024000,
         to: int = 1777564800,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsMarketChart, RawError]:
         """To get the historical chart data of a coin within certain time range in UNIX along with price, market cap and
         24hrs volume based on particular coin ID
@@ -1736,7 +1744,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         vs_currency: str = "usd",
         days: DaysOrStr = Days._1,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[list[float]], RawError]:
         """To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin ID
 
@@ -1772,10 +1780,10 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         exchange_ids: str | None = None,
         include_exchange_logo: bool | None = None,
         page: int | None = None,
-        order: Order1OrStr | None = None,
+        order: OrderCoinsIdTickersOrStr | None = None,
         depth: bool | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsIdTickers, RawError]:
         """To query the coin tickers on both centralized exchange (CEX) and decentralized exchange (DEX) based on a
         particular coin ID
@@ -1803,7 +1811,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
                 param[str | None]("exchange_ids", exchange_ids),
                 param[bool | None]("include_exchange_logo", include_exchange_logo),
                 param[int | None]("page", page),
-                param[Order1OrStr | None]("order", order),
+                param[OrderCoinsIdTickersOrStr | None]("order", order),
                 param[bool | None]("depth", depth),
                 param[DexPairFormatOrStr | None]("dex_pair_format", dex_pair_format),
             ],
@@ -1818,7 +1826,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         *,
         include_platform: bool | None = None,
         status: StatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[CoinsList], RawError]:
         """To query all the supported coins on CoinGecko with coin ID, name and symbol
 
@@ -1834,7 +1842,8 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             http_method="GET",
             url_template=self._server.default("/coins/list"),
             query_params=[
-                param[bool | None]("include_platform", include_platform), param[StatusOrStr | None]("status", status)
+                param[bool | None]("include_platform", include_platform),
+                param[StatusOrStr | None]("status", status),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=async_json_decoder[list[CoinsList]],
@@ -1859,7 +1868,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         locale: LocaleOrStr | None = None,
         precision: PrecisionOrStr | None = None,
         include_rehypothecated: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[CoinsMarket], RawError]:
         """To query all the supported coins with price, market cap, volume and market related data
 
@@ -1920,7 +1929,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         days: str = "1",
         interval: IntervalOrStr | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsMarketChart, RawError]:
         """To get the historical chart data including time in UNIX, price, market cap and 24hrs volume based on asset
         platform and particular token contract address
@@ -1962,7 +1971,7 @@ class AsyncCoinsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         from_: int = 1767024000,
         to: int = 1777564800,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsMarketChart, RawError]:
         """To get the historical chart data within certain time range in UNIX along with price, market cap and 24hrs
         volume based on asset platform and particular token contract address

@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data32 import Data32, Data32Dict
+from .data_dexes_list import DataDexesList, DataDexesListDict
 
 
 class DexesList(SdkBaseModel):
-    data: list[Data32]
+    data: list[DataDexesList]
 
 
 class DexesListDict(TypedDict):
-    data: list[Data32Dict]
+    data: list[DataDexesListDict]

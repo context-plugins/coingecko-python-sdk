@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data1 import Data1, Data1Dict
+from .data_global_de_fi import DataGlobalDeFi, DataGlobalDeFiDict
 
 
 class GlobalDeFi(SdkBaseModel):
-    data: Data1
+    data: DataGlobalDeFi
 
 
 class GlobalDeFiDict(TypedDict):
-    data: Data1Dict
+    data: DataGlobalDeFiDict

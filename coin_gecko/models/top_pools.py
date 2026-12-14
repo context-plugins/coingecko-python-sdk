@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data5 import Data5, Data5Dict
+from .data_with_id import DataWithId, DataWithIdDict
 
 
 class TopPools(SdkBaseModel):
-    data: Optional[list[Data5]] = UNSET
+    data: Optional[list[DataWithId]] = UNSET
 
 
 class TopPoolsDict(TypedDict):
-    data: NotRequired[list[Data5Dict]]
+    data: NotRequired[list[DataWithIdDict]]

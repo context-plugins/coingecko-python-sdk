@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .attributes7 import Attributes7, Attributes7Dict
+from .attributes_with_symbol import AttributesWithSymbol, AttributesWithSymbolDict
 
 
 class TokenInfoItem(SdkBaseModel):
@@ -14,10 +14,10 @@ class TokenInfoItem(SdkBaseModel):
     type_: str = Field(alias="type")
     """Resource type"""
 
-    attributes: Attributes7
+    attributes: AttributesWithSymbol
 
 
 class TokenInfoItemDict(TypedDict):
     id: str
     type_: str
-    attributes: Attributes7Dict
+    attributes: AttributesWithSymbolDict

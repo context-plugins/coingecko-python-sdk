@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .ticker4 import Ticker4, Ticker4Dict
+from .ticker_derivatives_exchanges_id import TickerDerivativesExchangesId, TickerDerivativesExchangesIdDict
 
 
 class DerivativesExchangesId(SdkBaseModel):
@@ -37,7 +37,7 @@ class DerivativesExchangesId(SdkBaseModel):
     url: str
     """Derivatives exchange website URL"""
 
-    tickers: Optional[list[Ticker4]] = UNSET
+    tickers: Optional[list[TickerDerivativesExchangesId]] = UNSET
     """Derivative tickers data, available when include_tickers is specified"""
 
 
@@ -52,4 +52,4 @@ class DerivativesExchangesIdDict(TypedDict):
     country: str | None
     description: str
     url: str
-    tickers: NotRequired[list[Ticker4Dict]]
+    tickers: NotRequired[list[TickerDerivativesExchangesIdDict]]

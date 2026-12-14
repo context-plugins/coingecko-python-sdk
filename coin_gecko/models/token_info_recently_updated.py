@@ -3,16 +3,16 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data10 import Data10, Data10Dict
-from .included2 import Included2, Included2Dict
+from .data_token_info_recently_updated import DataTokenInfoRecentlyUpdated, DataTokenInfoRecentlyUpdatedDict
+from .included_token_info_recently_updated import IncludedTokenInfoRecentlyUpdated, IncludedTokenInfoRecentlyUpdatedDict
 
 
 class TokenInfoRecentlyUpdated(SdkBaseModel):
-    data: list[Data10]
-    included: Optional[list[Included2]] = UNSET
+    data: list[DataTokenInfoRecentlyUpdated]
+    included: Optional[list[IncludedTokenInfoRecentlyUpdated]] = UNSET
     """Included network data, present when include=network is specified"""
 
 
 class TokenInfoRecentlyUpdatedDict(TypedDict):
-    data: list[Data10Dict]
-    included: NotRequired[list[Included2Dict]]
+    data: list[DataTokenInfoRecentlyUpdatedDict]
+    included: NotRequired[list[IncludedTokenInfoRecentlyUpdatedDict]]

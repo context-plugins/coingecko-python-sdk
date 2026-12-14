@@ -4,7 +4,7 @@
 
 Accessor: `client.onchain` · Source: `coin_gecko/apis/onchain.py` · 20 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.onchain.dexes_list
 
@@ -110,7 +110,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /onchain/networks/{network}/pools/{pool_address}/info`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: Include2OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: IncludePoolTokenInfoContractAddressOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `network` — path · `pool_address` — path · `include` — query
 - **Returns (parsed)**: `PoolTokensInfo`
 - **Returns (raw)**: `ApiResult[PoolTokensInfo, RawError]`
@@ -118,7 +118,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Include2OrStr` | `coin_gecko/models/enums/include2.py` |
+| `IncludePoolTokenInfoContractAddressOrStr` | `coin_gecko/models/enums/include_pool_token_info_contract_address.py` |
 | `PoolTokensInfo` | `coin_gecko/models/pool_tokens_info.py` |
 
 ### client.onchain.pool_trades_contract_address
@@ -211,7 +211,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /onchain/tokens/info_recently_updated`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def tokens_info_recent_updated(*, include: Include3OrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def tokens_info_recent_updated(*, include: IncludeTokensInfoRecentUpdatedOrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `include` — query · `network` — query
 - **Returns (parsed)**: `TokenInfoRecentlyUpdated`
 - **Returns (raw)**: `ApiResult[TokenInfoRecentlyUpdated, RawError]`
@@ -219,14 +219,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Include3OrStr` | `coin_gecko/models/enums/include3.py` |
+| `IncludeTokensInfoRecentUpdatedOrStr` | `coin_gecko/models/enums/include_tokens_info_recent_updated.py` |
 | `TokenInfoRecentlyUpdated` | `coin_gecko/models/token_info_recently_updated.py` |
 
 ### client.onchain.top_pools_contract_address
 
 - **Route**: `GET /onchain/networks/{network}/tokens/{token_address}/pools`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: Sort2OrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: SortTopPoolsContractAddressOrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `network` — path · `token_address` — path · `include` — query · `include_inactive_source` — query · `page` — query · `sort` — query · `include_gt_community_data` — query
 - **Returns (parsed)**: `Pool`
 - **Returns (raw)**: `ApiResult[Pool, RawError]`
@@ -234,7 +234,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Sort2OrStr` | `coin_gecko/models/enums/sort2.py` |
+| `SortTopPoolsContractAddressOrStr` | `coin_gecko/models/enums/sort_top_pools_contract_address.py` |
 | `Pool` | `coin_gecko/models/pool.py` |
 
 ### client.onchain.top_pools_dex

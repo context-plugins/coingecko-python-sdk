@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,7 +22,7 @@ from ..models.derivatives_exchanges_id import DerivativesExchangesId
 from ..models.derivatives_exchanges_list import DerivativesExchangesList
 from ..models.derivatives_ticker import DerivativesTicker
 from ..models.enums.include_tickers import IncludeTickersOrStr
-from ..models.enums.order4 import Order4OrStr
+from ..models.enums.order_derivatives_exchanges import OrderDerivativesExchangesOrStr
 from ..server.server import Server
 
 
@@ -32,7 +33,7 @@ class Derivatives:
     def derivatives_exchanges(
         self,
         *,
-        order: Order4OrStr | None = None,
+        order: OrderDerivativesExchangesOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -126,10 +127,10 @@ class AsyncDerivatives:
     async def derivatives_exchanges(
         self,
         *,
-        order: Order4OrStr | None = None,
+        order: OrderDerivativesExchangesOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[DerivativesExchange]:
         """To query all the derivatives exchanges with related data (ID, name, open interest, ...) on CoinGecko
 
@@ -156,7 +157,7 @@ class AsyncDerivatives:
         *,
         id_: str = "binance_futures",
         include_tickers: IncludeTickersOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DerivativesExchangesId:
         """To query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the
         exchange's ID
@@ -179,7 +180,7 @@ class AsyncDerivatives:
         )
 
     async def derivatives_exchanges_list(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[DerivativesExchangesList]:
         """To query all the supported derivatives exchanges with ID and name on CoinGecko
 
@@ -195,7 +196,7 @@ class AsyncDerivatives:
         return unwrap(await self._with_raw_response.derivatives_exchanges_list(request_options=request_options))
 
     async def derivatives_tickers(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[DerivativesTicker]:
         """To query all the tickers from derivatives exchanges on CoinGecko
 
@@ -219,7 +220,7 @@ class DerivativesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
     def derivatives_exchanges(
         self,
         *,
-        order: Order4OrStr | None = None,
+        order: OrderDerivativesExchangesOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -239,7 +240,7 @@ class DerivativesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             http_method="GET",
             url_template=self._server.default("/derivatives/exchanges"),
             query_params=[
-                param[Order4OrStr | None]("order", order),
+                param[OrderDerivativesExchangesOrStr | None]("order", order),
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
             ],
@@ -323,10 +324,10 @@ class AsyncDerivativesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
     async def derivatives_exchanges(
         self,
         *,
-        order: Order4OrStr | None = None,
+        order: OrderDerivativesExchangesOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[DerivativesExchange], RawError]:
         """To query all the derivatives exchanges with related data (ID, name, open interest, ...) on CoinGecko
 
@@ -343,7 +344,7 @@ class AsyncDerivativesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             http_method="GET",
             url_template=self._server.default("/derivatives/exchanges"),
             query_params=[
-                param[Order4OrStr | None]("order", order),
+                param[OrderDerivativesExchangesOrStr | None]("order", order),
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
             ],
@@ -358,7 +359,7 @@ class AsyncDerivativesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         id_: str = "binance_futures",
         include_tickers: IncludeTickersOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DerivativesExchangesId, RawError]:
         """To query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the
         exchange's ID
@@ -383,7 +384,7 @@ class AsyncDerivativesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def derivatives_exchanges_list(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[DerivativesExchangesList], RawError]:
         """To query all the supported derivatives exchanges with ID and name on CoinGecko
 
@@ -403,7 +404,7 @@ class AsyncDerivativesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def derivatives_tickers(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[DerivativesTicker], RawError]:
         """To query all the tickers from derivatives exchanges on CoinGecko
 

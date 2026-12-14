@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -88,7 +89,7 @@ class AsyncMisc:
         self._with_raw_response = AsyncMiscWithRawResponse(client, server, auth)
 
     async def asset_platforms_list(
-        self, *, filter_: FilterOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, filter_: FilterOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[AssetPlatform]:
         """To query all the supported asset platforms (blockchain networks) on CoinGecko
 
@@ -106,7 +107,7 @@ class AsyncMisc:
             await self._with_raw_response.asset_platforms_list(filter_=filter_, request_options=request_options)
         )
 
-    async def ping_server(self, *, request_options: RequestOptionsOrDict | None = None) -> PingServer:
+    async def ping_server(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> PingServer:
         """To check the API server status
 
         Args:
@@ -121,7 +122,7 @@ class AsyncMisc:
         return unwrap(await self._with_raw_response.ping_server(request_options=request_options))
 
     async def token_lists(
-        self, *, asset_platform_id: str = "ethereum", request_options: RequestOptionsOrDict | None = None
+        self, *, asset_platform_id: str = "ethereum", request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TokenLists:
         """To get full list of tokens of a blockchain network (asset platform) that is supported by `Ethereum token list
         standard <https://tokenlists.org/>`__
@@ -214,7 +215,7 @@ class MiscWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncMiscWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def asset_platforms_list(
-        self, *, filter_: FilterOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, filter_: FilterOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[AssetPlatform], RawError]:
         """To query all the supported asset platforms (blockchain networks) on CoinGecko
 
@@ -236,7 +237,7 @@ class AsyncMiscWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def ping_server(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[PingServer, RawError]:
         """To check the API server status
 
@@ -256,7 +257,7 @@ class AsyncMiscWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def token_lists(
-        self, *, asset_platform_id: str = "ethereum", request_options: RequestOptionsOrDict | None = None
+        self, *, asset_platform_id: str = "ethereum", request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TokenLists, RawError]:
         """To get full list of tokens of a blockchain network (asset platform) that is supported by `Ethereum token list
         standard <https://tokenlists.org/>`__

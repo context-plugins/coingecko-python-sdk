@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data31 import Data31, Data31Dict
+from .data_onchain_simple_price import DataOnchainSimplePrice, DataOnchainSimplePriceDict
 
 
 class OnchainSimplePrice(SdkBaseModel):
-    data: Data31
+    data: DataOnchainSimplePrice
 
 
 class OnchainSimplePriceDict(TypedDict):
-    data: Data31Dict
+    data: DataOnchainSimplePriceDict

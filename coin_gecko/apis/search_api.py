@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -63,7 +64,7 @@ class AsyncSearchApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncSearchApiWithRawResponse(client, server, auth)
 
-    async def search_data(self, query: str, *, request_options: RequestOptionsOrDict | None = None) -> Search:
+    async def search_data(self, query: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Search:
         """To search for coins, categories and markets listed on CoinGecko
 
         Args:
@@ -78,7 +79,7 @@ class AsyncSearchApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.search_data(query, request_options=request_options))
 
-    async def trending_search(self, *, request_options: RequestOptionsOrDict | None = None) -> TrendingSearch:
+    async def trending_search(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> TrendingSearch:
         """To query trending search coins, NFTs and categories on CoinGecko in the last 24 hours
 
         Args:
@@ -143,7 +144,7 @@ class SearchApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncSearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def search_data(
-        self, query: str, *, request_options: RequestOptionsOrDict | None = None
+        self, query: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[Search, RawError]:
         """To search for coins, categories and markets listed on CoinGecko
 
@@ -165,7 +166,7 @@ class AsyncSearchApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def trending_search(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrendingSearch, RawError]:
         """To query trending search coins, NFTs and categories on CoinGecko in the last 24 hours
 

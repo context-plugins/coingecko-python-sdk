@@ -9,7 +9,7 @@
 > Source: [Coins](coin_gecko/apis/coins.py)
 
 <details>
-<summary><code>def coins_categories(*, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[Category1], RawError]</code></summary>
+<summary><code>def coins_categories(*, order: OrderCoinsCategoriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[CategoryCoinsCategories], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -35,7 +35,7 @@ To query all the coins categories with market data (market cap, volume, etc.) on
 result = client.coins.with_raw_response.coins_categories()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[Category1]
+        ...  # TODO: Handle 'payload' of type list[CategoryCoinsCategories]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -46,7 +46,7 @@ match result:
 result = await async_client.coins.with_raw_response.coins_categories()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[Category1]
+        ...  # TODO: Handle 'payload' of type list[CategoryCoinsCategories]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -61,7 +61,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order2OrStr](coin_gecko/models/enums/order2.py) \| None</code> | Sort results by field. <br>Default: `market_cap_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCoinsCategoriesOrStr](coin_gecko/models/enums/order_coins_categories.py) \| None</code> | Sort results by field. <br>Default: `market_cap_desc`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -72,9 +72,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[Category1](coin_gecko/models/category1.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[CategoryCoinsCategories](coin_gecko/models/category_coins_categories.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>list&#91;[Category1](coin_gecko/models/category1.py)&#93;</code> -- List of coin categories with market data
+**On `Success`**: `payload` is <code>list&#91;[CategoryCoinsCategories](coin_gecko/models/category_coins_categories.py)&#93;</code> -- List of coin categories with market data
 
 **On `Failure`**: `error` is <code>[RawError](coin_gecko/core/results.py)</code>
 
@@ -188,7 +188,7 @@ To query all the metadata (image, websites, socials, description, contract addre
 
 ```python
 result = client.coins.with_raw_response.coins_contract_address(
-    id_="some example string", contract_address="some example string"
+    id_="ethereum", contract_address="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
 )
 match result:
     case Success(payload=payload):
@@ -201,7 +201,7 @@ match result:
 
 ```python
 result = await async_client.coins.with_raw_response.coins_contract_address(
-    id_="some example string", contract_address="some example string"
+    id_="ethereum", contract_address="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
 )
 match result:
     case Success(payload=payload):
@@ -356,7 +356,7 @@ To query the historical data (price, market cap, 24hrs volume, etc.) at a given 
 **Sync**
 
 ```python
-result = client.coins.with_raw_response.coins_id_history(id_="some example string", date="some example string")
+result = client.coins.with_raw_response.coins_id_history(id_="bitcoin", date="30-12-2025")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdHistory
@@ -367,9 +367,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.coins.with_raw_response.coins_id_history(
-    id_="some example string", date="some example string"
-)
+result = await async_client.coins.with_raw_response.coins_id_history(id_="bitcoin", date="30-12-2025")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdHistory
@@ -438,9 +436,7 @@ To get the historical chart data of a coin including time in UNIX, price, market
 **Sync**
 
 ```python
-result = client.coins.with_raw_response.coins_id_market_chart(
-    id_="some example string", vs_currency="some example string", days="some example string"
-)
+result = client.coins.with_raw_response.coins_id_market_chart(id_="bitcoin", vs_currency="usd", days="1")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsMarketChart
@@ -451,9 +447,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.coins.with_raw_response.coins_id_market_chart(
-    id_="some example string", vs_currency="some example string", days="some example string"
-)
+result = await async_client.coins.with_raw_response.coins_id_market_chart(id_="bitcoin", vs_currency="usd", days="1")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsMarketChart
@@ -525,7 +519,7 @@ To get the historical chart data of a coin within certain time range in UNIX alo
 
 ```python
 result = client.coins.with_raw_response.coins_id_market_chart_range(
-    id_="some example string", vs_currency="some example string", from_=1, to=1
+    id_="bitcoin", vs_currency="usd", from_=1767024000, to=1777564800
 )
 match result:
     case Success(payload=payload):
@@ -538,7 +532,7 @@ match result:
 
 ```python
 result = await async_client.coins.with_raw_response.coins_id_market_chart_range(
-    id_="some example string", vs_currency="some example string", from_=1, to=1
+    id_="bitcoin", vs_currency="usd", from_=1767024000, to=1777564800
 )
 match result:
     case Success(payload=payload):
@@ -610,9 +604,7 @@ To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coi
 **Sync**
 
 ```python
-result = client.coins.with_raw_response.coins_id_ohlc(
-    id_="some example string", vs_currency="some example string", days=Days._1
-)
+result = client.coins.with_raw_response.coins_id_ohlc(id_="bitcoin", vs_currency="usd", days=Days._1)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[float]]
@@ -623,9 +615,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.coins.with_raw_response.coins_id_ohlc(
-    id_="some example string", vs_currency="some example string", days=Days._1
-)
+result = await async_client.coins.with_raw_response.coins_id_ohlc(id_="bitcoin", vs_currency="usd", days=Days._1)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[float]]
@@ -672,7 +662,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: Order1OrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CoinsIdTickers, RawError]</code></summary>
+<summary><code>def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: OrderCoinsIdTickersOrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CoinsIdTickers, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -695,7 +685,7 @@ To query the coin tickers on both centralized exchange (CEX) and decentralized e
 **Sync**
 
 ```python
-result = client.coins.with_raw_response.coins_id_tickers(id_="some example string")
+result = client.coins.with_raw_response.coins_id_tickers(id_="bitcoin")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdTickers
@@ -706,7 +696,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.coins.with_raw_response.coins_id_tickers(id_="some example string")
+result = await async_client.coins.with_raw_response.coins_id_tickers(id_="bitcoin")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdTickers
@@ -728,7 +718,7 @@ match result:
 | <code>exchange_ids</code> | <code>str \| None</code> | Exchange ID. <br>*refers to /reference/exchanges-list<br>**Default**: <code>None</code> |
 | <code>include_exchange_logo</code> | <code>bool \| None</code> | Include exchange logo. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order1OrStr](coin_gecko/models/enums/order1.py) \| None</code> | Sort the order of responses. <br>Default: trust_score_desc<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCoinsIdTickersOrStr](coin_gecko/models/enums/order_coins_id_tickers.py) \| None</code> | Sort the order of responses. <br>Default: trust_score_desc<br>**Default**: <code>None</code> |
 | <code>depth</code> | <code>bool \| None</code> | Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>dex_pair_format</code> | <code>[DexPairFormatOrStr](coin_gecko/models/enums/dex_pair_format.py) \| None</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -858,7 +848,7 @@ To query all the supported coins with price, market cap, volume and market relat
 **Sync**
 
 ```python
-result = client.coins.with_raw_response.coins_markets(vs_currency="some example string")
+result = client.coins.with_raw_response.coins_markets(vs_currency="usd")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[CoinsMarket]
@@ -869,7 +859,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.coins.with_raw_response.coins_markets(vs_currency="some example string")
+result = await async_client.coins.with_raw_response.coins_markets(vs_currency="usd")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[CoinsMarket]
@@ -950,10 +940,7 @@ To get the historical chart data including time in UNIX, price, market cap and 2
 
 ```python
 result = client.coins.with_raw_response.contract_address_market_chart(
-    id_="some example string",
-    contract_address="some example string",
-    vs_currency="some example string",
-    days="some example string",
+    id_="ethereum", contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", vs_currency="usd", days="1"
 )
 match result:
     case Success(payload=payload):
@@ -966,10 +953,7 @@ match result:
 
 ```python
 result = await async_client.coins.with_raw_response.contract_address_market_chart(
-    id_="some example string",
-    contract_address="some example string",
-    vs_currency="some example string",
-    days="some example string",
+    id_="ethereum", contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", vs_currency="usd", days="1"
 )
 match result:
     case Success(payload=payload):
@@ -1043,7 +1027,11 @@ To get the historical chart data within certain time range in UNIX along with pr
 
 ```python
 result = client.coins.with_raw_response.contract_address_market_chart_range(
-    id_="some example string", contract_address="some example string", vs_currency="some example string", from_=1, to=1
+    id_="ethereum",
+    contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vs_currency="usd",
+    from_=1767024000,
+    to=1777564800,
 )
 match result:
     case Success(payload=payload):
@@ -1056,7 +1044,11 @@ match result:
 
 ```python
 result = await async_client.coins.with_raw_response.contract_address_market_chart_range(
-    id_="some example string", contract_address="some example string", vs_currency="some example string", from_=1, to=1
+    id_="ethereum",
+    contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vs_currency="usd",
+    from_=1767024000,
+    to=1777564800,
 )
 match result:
     case Success(payload=payload):
@@ -1110,7 +1102,7 @@ match result:
 > Source: [Derivatives](coin_gecko/apis/derivatives.py)
 
 <details>
-<summary><code>def derivatives_exchanges(*, order: Order4OrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[DerivativesExchange], RawError]</code></summary>
+<summary><code>def derivatives_exchanges(*, order: OrderDerivativesExchangesOrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[DerivativesExchange], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -1162,7 +1154,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order4OrStr](coin_gecko/models/enums/order4.py) \| None</code> | Sort order of responses. <br>Default: `open_interest_btc_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderDerivativesExchangesOrStr](coin_gecko/models/enums/order_derivatives_exchanges.py) \| None</code> | Sort order of responses. <br>Default: `open_interest_btc_desc`<br>**Default**: <code>None</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -1213,7 +1205,7 @@ To query the derivatives exchange's related data (name, open interest, trade vol
 **Sync**
 
 ```python
-result = client.derivatives.with_raw_response.derivatives_exchanges_id(id_="some example string")
+result = client.derivatives.with_raw_response.derivatives_exchanges_id(id_="binance_futures")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type DerivativesExchangesId
@@ -1224,7 +1216,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.derivatives.with_raw_response.derivatives_exchanges_id(id_="some example string")
+result = await async_client.derivatives.with_raw_response.derivatives_exchanges_id(id_="binance_futures")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type DerivativesExchangesId
@@ -1427,7 +1419,7 @@ match result:
 > Source: [Entities](coin_gecko/apis/entities.py)
 
 <details>
-<summary><code>def companies_public_treasury(*, entity: EntityOrStr = Entity.COMPANIES, coin_id: str = "bitcoin", per_page: int | None = None, page: int | None = None, order: Order5OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PublicTreasury, RawError]</code></summary>
+<summary><code>def companies_public_treasury(*, entity: EntityOrStr = Entity.COMPANIES, coin_id: str = "bitcoin", per_page: int | None = None, page: int | None = None, order: OrderCompaniesPublicTreasuryOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PublicTreasury, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -1450,9 +1442,7 @@ To query public companies' and governments' cryptocurrency holdings by coin ID
 **Sync**
 
 ```python
-result = client.entities.with_raw_response.companies_public_treasury(
-    entity=Entity.COMPANIES, coin_id="some example string"
-)
+result = client.entities.with_raw_response.companies_public_treasury(entity=Entity.COMPANIES, coin_id="bitcoin")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type PublicTreasury
@@ -1464,7 +1454,7 @@ match result:
 
 ```python
 result = await async_client.entities.with_raw_response.companies_public_treasury(
-    entity=Entity.COMPANIES, coin_id="some example string"
+    entity=Entity.COMPANIES, coin_id="bitcoin"
 )
 match result:
     case Success(payload=payload):
@@ -1487,7 +1477,7 @@ match result:
 | <code>coin_id</code> | <code>str</code> | Coin ID. <br>e.g. `bitcoin`, `ethereum`, `solana`, `binancecoin`<br>**Default**: <code>"bitcoin"</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Default value: 250 <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order5OrStr](coin_gecko/models/enums/order5.py) \| None</code> | Sort order for results. <br>Default: `total_holdings_usd_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCompaniesPublicTreasuryOrStr](coin_gecko/models/enums/order_companies_public_treasury.py) \| None</code> | Sort order for results. <br>Default: `total_holdings_usd_desc`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1674,7 +1664,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def exchanges(*, per_page: float | None = None, page: float | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[Exchange1], RawError]</code></summary>
+<summary><code>def exchanges(*, per_page: float | None = None, page: float | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[ExchangeExchanges], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -1700,7 +1690,7 @@ To query all the supported exchanges with exchanges' data (ID, name, country, et
 result = client.exchanges.with_raw_response.exchanges()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[Exchange1]
+        ...  # TODO: Handle 'payload' of type list[ExchangeExchanges]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -1711,7 +1701,7 @@ match result:
 result = await async_client.exchanges.with_raw_response.exchanges()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[Exchange1]
+        ...  # TODO: Handle 'payload' of type list[ExchangeExchanges]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -1738,9 +1728,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[Exchange1](coin_gecko/models/exchange1.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[ExchangeExchanges](coin_gecko/models/exchange_exchanges.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>list&#91;[Exchange1](coin_gecko/models/exchange1.py)&#93;</code> -- List of exchanges with data
+**On `Success`**: `payload` is <code>list&#91;[ExchangeExchanges](coin_gecko/models/exchange_exchanges.py)&#93;</code> -- List of exchanges with data
 
 **On `Failure`**: `error` is <code>[RawError](coin_gecko/core/results.py)</code>
 
@@ -1776,7 +1766,7 @@ To query exchange's data (name, year established, country, etc.), exchange volum
 **Sync**
 
 ```python
-result = client.exchanges.with_raw_response.exchanges_id(id_="some example string")
+result = client.exchanges.with_raw_response.exchanges_id(id_="binance")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ExchangesId
@@ -1787,7 +1777,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.exchanges.with_raw_response.exchanges_id(id_="some example string")
+result = await async_client.exchanges.with_raw_response.exchanges_id(id_="binance")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ExchangesId
@@ -1832,7 +1822,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: Order3OrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CoinsIdTickers, RawError]</code></summary>
+<summary><code>def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: OrderExchangesIdTickersOrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[CoinsIdTickers, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -1855,7 +1845,7 @@ To query exchange's tickers based on exchange's ID
 **Sync**
 
 ```python
-result = client.exchanges.with_raw_response.exchanges_id_tickers(id_="some example string")
+result = client.exchanges.with_raw_response.exchanges_id_tickers(id_="binance")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdTickers
@@ -1866,7 +1856,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.exchanges.with_raw_response.exchanges_id_tickers(id_="some example string")
+result = await async_client.exchanges.with_raw_response.exchanges_id_tickers(id_="binance")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type CoinsIdTickers
@@ -1889,7 +1879,7 @@ match result:
 | <code>include_exchange_logo</code> | <code>bool \| None</code> | Include exchange logo. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>float \| None</code> | Page through results.<br>**Default**: <code>None</code> |
 | <code>depth</code> | <code>bool \| None</code> | Include 2% orderbook depth (cost_to_move_up_usd and cost_to_move_down_usd). <br>Default: false<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order3OrStr](coin_gecko/models/enums/order3.py) \| None</code> | Sort the order of responses. <br>Default: `trust_score_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderExchangesIdTickersOrStr](coin_gecko/models/enums/order_exchanges_id_tickers.py) \| None</code> | Sort the order of responses. <br>Default: `trust_score_desc`<br>**Default**: <code>None</code> |
 | <code>dex_pair_format</code> | <code>[DexPairFormatOrStr](coin_gecko/models/enums/dex_pair_format.py) \| None</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -1939,7 +1929,7 @@ To query the historical volume chart data with time in UNIX and trading volume d
 **Sync**
 
 ```python
-result = client.exchanges.with_raw_response.exchanges_id_volume_chart(id_="some example string", days=Days._1)
+result = client.exchanges.with_raw_response.exchanges_id_volume_chart(id_="binance", days=Days._1)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[ExchangeVolumeChart]]
@@ -1950,9 +1940,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.exchanges.with_raw_response.exchanges_id_volume_chart(
-    id_="some example string", days=Days._1
-)
+result = await async_client.exchanges.with_raw_response.exchanges_id_volume_chart(id_="binance", days=Days._1)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type list[list[ExchangeVolumeChart]]
@@ -2415,7 +2403,7 @@ To get full list of tokens of a blockchain network (asset platform) that is supp
 **Sync**
 
 ```python
-result = client.misc.with_raw_response.token_lists(asset_platform_id="some example string")
+result = client.misc.with_raw_response.token_lists(asset_platform_id="ethereum")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type TokenLists
@@ -2426,7 +2414,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.misc.with_raw_response.token_lists(asset_platform_id="some example string")
+result = await async_client.misc.with_raw_response.token_lists(asset_platform_id="ethereum")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type TokenLists
@@ -2474,7 +2462,7 @@ match result:
 > Source: [Nfts](coin_gecko/apis/nfts.py)
 
 <details>
-<summary><code>def nfts_contract_address(*, asset_platform_id: str = "ethereum", contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8", request_options: RequestOptionsOrDict | None = None) -> ApiResult[Nftdata, RawError]</code></summary>
+<summary><code>def nfts_contract_address(*, asset_platform_id: str = "ethereum", contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8", request_options: RequestOptionsOrDict | None = None) -> ApiResult[NftData, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2498,11 +2486,11 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 
 ```python
 result = client.nfts.with_raw_response.nfts_contract_address(
-    asset_platform_id="some example string", contract_address="some example string"
+    asset_platform_id="ethereum", contract_address="0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Nftdata
+        ...  # TODO: Handle 'payload' of type NftData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2511,11 +2499,11 @@ match result:
 
 ```python
 result = await async_client.nfts.with_raw_response.nfts_contract_address(
-    asset_platform_id="some example string", contract_address="some example string"
+    asset_platform_id="ethereum", contract_address="0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Nftdata
+        ...  # TODO: Handle 'payload' of type NftData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2542,9 +2530,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;[Nftdata](coin_gecko/models/nftdata.py), [RawError](coin_gecko/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;[NftData](coin_gecko/models/nft_data.py), [RawError](coin_gecko/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Nftdata](coin_gecko/models/nftdata.py)</code> -- NFT collection data
+**On `Success`**: `payload` is <code>[NftData](coin_gecko/models/nft_data.py)</code> -- NFT collection data
 
 **On `Failure`**: `error` is <code>[RawError](coin_gecko/core/results.py)</code>
 
@@ -2557,7 +2545,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def nfts_id(*, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> ApiResult[Nftdata, RawError]</code></summary>
+<summary><code>def nfts_id(*, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> ApiResult[NftData, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2580,10 +2568,10 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 **Sync**
 
 ```python
-result = client.nfts.with_raw_response.nfts_id(id_="some example string")
+result = client.nfts.with_raw_response.nfts_id(id_="pudgy-penguins")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Nftdata
+        ...  # TODO: Handle 'payload' of type NftData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2591,10 +2579,10 @@ match result:
 **Async**
 
 ```python
-result = await async_client.nfts.with_raw_response.nfts_id(id_="some example string")
+result = await async_client.nfts.with_raw_response.nfts_id(id_="pudgy-penguins")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Nftdata
+        ...  # TODO: Handle 'payload' of type NftData
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2620,9 +2608,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;[Nftdata](coin_gecko/models/nftdata.py), [RawError](coin_gecko/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;[NftData](coin_gecko/models/nft_data.py), [RawError](coin_gecko/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Nftdata](coin_gecko/models/nftdata.py)</code> -- NFT collection data
+**On `Success`**: `payload` is <code>[NftData](coin_gecko/models/nft_data.py)</code> -- NFT collection data
 
 **On `Failure`**: `error` is <code>[RawError](coin_gecko/core/results.py)</code>
 
@@ -2635,7 +2623,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def nfts_list(*, order: Order7OrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[NftsList], RawError]</code></summary>
+<summary><code>def nfts_list(*, order: OrderNftsListOrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[list[NfTsList], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2661,7 +2649,7 @@ To query all supported NFTs with ID, contract address, name, asset platform ID a
 result = client.nfts.with_raw_response.nfts_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[NftsList]
+        ...  # TODO: Handle 'payload' of type list[NfTsList]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2672,7 +2660,7 @@ match result:
 result = await async_client.nfts.with_raw_response.nfts_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type list[NftsList]
+        ...  # TODO: Handle 'payload' of type list[NfTsList]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2687,7 +2675,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order7OrStr](coin_gecko/models/enums/order7.py) \| None</code> | Sort order of responses.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderNftsListOrStr](coin_gecko/models/enums/order_nfts_list.py) \| None</code> | Sort order of responses.<br>**Default**: <code>None</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -2700,9 +2688,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[NftsList](coin_gecko/models/nfts_list.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](coin_gecko/core/results.py)&#91;list&#91;[NfTsList](coin_gecko/models/nf_ts_list.py)&#93;, [RawError](coin_gecko/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>list&#91;[NftsList](coin_gecko/models/nfts_list.py)&#93;</code> -- List of supported NFTs
+**On `Success`**: `payload` is <code>list&#91;[NfTsList](coin_gecko/models/nf_ts_list.py)&#93;</code> -- List of supported NFTs
 
 **On `Failure`**: `error` is <code>[RawError](coin_gecko/core/results.py)</code>
 
@@ -2742,7 +2730,7 @@ To query all the supported decentralized exchanges (DEXs) based on the provided 
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.dexes_list(network="some example string")
+result = client.onchain.with_raw_response.dexes_list(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type DexesList
@@ -2753,7 +2741,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.onchain.with_raw_response.dexes_list(network="some example string")
+result = await async_client.onchain.with_raw_response.dexes_list(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type DexesList
@@ -2901,7 +2889,7 @@ To query all the latest pools based on the provided network
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.latest_pools_network(network="some example string")
+result = client.onchain.with_raw_response.latest_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -2912,7 +2900,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.onchain.with_raw_response.latest_pools_network(network="some example string")
+result = await async_client.onchain.with_raw_response.latest_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -3061,7 +3049,7 @@ To get token price based on the provided token contract address on a network
 
 ```python
 result = client.onchain.with_raw_response.onchain_simple_price(
-    network="some example string", addresses="some example string"
+    network="eth", addresses="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
 )
 match result:
     case Success(payload=payload):
@@ -3074,7 +3062,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.onchain_simple_price(
-    network="some example string", addresses="some example string"
+    network="eth", addresses="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
 )
 match result:
     case Success(payload=payload):
@@ -3149,7 +3137,9 @@ To query the specific pool based on the provided network and pool address
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.pool_address(network="some example string", address="some example string")
+result = client.onchain.with_raw_response.pool_address(
+    network="eth", address="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type PoolAddressData
@@ -3161,7 +3151,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.pool_address(
-    network="some example string", address="some example string"
+    network="eth", address="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
 )
 match result:
     case Success(payload=payload):
@@ -3234,7 +3224,7 @@ To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the p
 
 ```python
 result = client.onchain.with_raw_response.pool_ohlcv_contract_address(
-    network="some example string", pool_address="some example string", timeframe=Timeframe.DAY
+    network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553", timeframe=Timeframe.DAY
 )
 match result:
     case Success(payload=payload):
@@ -3247,7 +3237,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.pool_ohlcv_contract_address(
-    network="some example string", pool_address="some example string", timeframe=Timeframe.DAY
+    network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553", timeframe=Timeframe.DAY
 )
 match result:
     case Success(payload=payload):
@@ -3300,7 +3290,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: Include2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PoolTokensInfo, RawError]</code></summary>
+<summary><code>def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: IncludePoolTokenInfoContractAddressOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PoolTokensInfo, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3324,7 +3314,7 @@ To query pool metadata (base and quote token details, image, socials, websites, 
 
 ```python
 result = client.onchain.with_raw_response.pool_token_info_contract_address(
-    network="some example string", pool_address="some example string"
+    network="solana", pool_address="8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"
 )
 match result:
     case Success(payload=payload):
@@ -3337,7 +3327,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.pool_token_info_contract_address(
-    network="some example string", pool_address="some example string"
+    network="solana", pool_address="8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"
 )
 match result:
     case Success(payload=payload):
@@ -3358,7 +3348,7 @@ match result:
 | --- | --- | --- |
 | <code>network</code> | <code>str</code> | Network ID. <br>*refers to /reference/networks-list.<br>**Default**: <code>"solana"</code> |
 | <code>pool_address</code> | <code>str</code> | Pool contract address.<br>**Default**: <code>"8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"</code> |
-| <code>include</code> | <code>[Include2OrStr](coin_gecko/models/enums/include2.py) \| None</code> | Attributes to include.<br>**Default**: <code>None</code> |
+| <code>include</code> | <code>[IncludePoolTokenInfoContractAddressOrStr](coin_gecko/models/enums/include_pool_token_info_contract_address.py) \| None</code> | Attributes to include.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -3408,7 +3398,7 @@ To query the last 300 trades in the past 24 hours based on the provided pool add
 
 ```python
 result = client.onchain.with_raw_response.pool_trades_contract_address(
-    network="some example string", pool_address="some example string"
+    network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553"
 )
 match result:
     case Success(payload=payload):
@@ -3421,7 +3411,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.pool_trades_contract_address(
-    network="some example string", pool_address="some example string"
+    network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553"
 )
 match result:
     case Success(payload=payload):
@@ -3493,7 +3483,7 @@ To query multiple pools based on the provided network and pool addresses
 
 ```python
 result = client.onchain.with_raw_response.pools_addresses(
-    network="some example string", addresses="some example string"
+    network="eth", addresses="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
 )
 match result:
     case Success(payload=payload):
@@ -3506,7 +3496,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.pools_addresses(
-    network="some example string", addresses="some example string"
+    network="eth", addresses="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
 )
 match result:
     case Success(payload=payload):
@@ -3660,7 +3650,7 @@ To query specific token data based on the provided token contract address on a n
 
 ```python
 result = client.onchain.with_raw_response.token_data_contract_address(
-    network="some example string", address="some example string"
+    network="eth", address="0xdac17f958d2ee523a2206206994597c13d831ec7"
 )
 match result:
     case Success(payload=payload):
@@ -3673,7 +3663,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.token_data_contract_address(
-    network="some example string", address="some example string"
+    network="eth", address="0xdac17f958d2ee523a2206206994597c13d831ec7"
 )
 match result:
     case Success(payload=payload):
@@ -3746,7 +3736,7 @@ To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, d
 
 ```python
 result = client.onchain.with_raw_response.token_info_contract_address(
-    network="some example string", address="some example string"
+    network="solana", address="Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump"
 )
 match result:
     case Success(payload=payload):
@@ -3759,7 +3749,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.token_info_contract_address(
-    network="some example string", address="some example string"
+    network="solana", address="Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump"
 )
 match result:
     case Success(payload=payload):
@@ -3829,7 +3819,8 @@ To query multiple tokens data based on the provided token contract addresses on 
 
 ```python
 result = client.onchain.with_raw_response.tokens_data_contract_addresses(
-    network="some example string", addresses="some example string"
+    network="solana",
+    addresses="6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
 )
 match result:
     case Success(payload=payload):
@@ -3842,7 +3833,8 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.tokens_data_contract_addresses(
-    network="some example string", addresses="some example string"
+    network="solana",
+    addresses="6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
 )
 match result:
     case Success(payload=payload):
@@ -3891,7 +3883,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def tokens_info_recent_updated(*, include: Include3OrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TokenInfoRecentlyUpdated, RawError]</code></summary>
+<summary><code>def tokens_info_recent_updated(*, include: IncludeTokensInfoRecentUpdatedOrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TokenInfoRecentlyUpdated, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3943,7 +3935,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>include</code> | <code>[Include3OrStr](coin_gecko/models/enums/include3.py) \| None</code> | Attributes for related resources to include.<br>**Default**: <code>None</code> |
+| <code>include</code> | <code>[IncludeTokensInfoRecentUpdatedOrStr](coin_gecko/models/enums/include_tokens_info_recent_updated.py) \| None</code> | Attributes for related resources to include.<br>**Default**: <code>None</code> |
 | <code>network</code> | <code>str \| None</code> | Filter tokens by provided network. <br>*refers to /reference/networks-list.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -3970,7 +3962,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: Sort2OrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Pool, RawError]</code></summary>
+<summary><code>def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: SortTopPoolsContractAddressOrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Pool, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3994,7 +3986,7 @@ To query top pools based on the provided token contract address on a network
 
 ```python
 result = client.onchain.with_raw_response.top_pools_contract_address(
-    network="some example string", token_address="some example string"
+    network="eth", token_address="0xdac17f958d2ee523a2206206994597c13d831ec7"
 )
 match result:
     case Success(payload=payload):
@@ -4007,7 +3999,7 @@ match result:
 
 ```python
 result = await async_client.onchain.with_raw_response.top_pools_contract_address(
-    network="some example string", token_address="some example string"
+    network="eth", token_address="0xdac17f958d2ee523a2206206994597c13d831ec7"
 )
 match result:
     case Success(payload=payload):
@@ -4031,7 +4023,7 @@ match result:
 | <code>include</code> | <code>str \| None</code> | Attributes to include, comma-separated if more than one. <br>Available values: `base_token`, `quote_token`, `dex`<br>**Default**: <code>None</code> |
 | <code>include_inactive_source</code> | <code>bool \| None</code> | Include tokens from inactive pools using the most recent swap. <br>Default: `false`<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>sort</code> | <code>[Sort2OrStr](coin_gecko/models/enums/sort2.py) \| None</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc`<br>**Default**: <code>None</code> |
+| <code>sort</code> | <code>[SortTopPoolsContractAddressOrStr](coin_gecko/models/enums/sort_top_pools_contract_address.py) \| None</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc`<br>**Default**: <code>None</code> |
 | <code>include_gt_community_data</code> | <code>bool \| None</code> | Include GeckoTerminal community data (sentiment votes, suspicious reports). <br>Default: `false`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -4081,7 +4073,7 @@ To query all the top pools based on the provided network and decentralized excha
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.top_pools_dex(network="some example string", dex="some example string")
+result = client.onchain.with_raw_response.top_pools_dex(network="eth", dex="sushiswap")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4092,9 +4084,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.onchain.with_raw_response.top_pools_dex(
-    network="some example string", dex="some example string"
-)
+result = await async_client.onchain.with_raw_response.top_pools_dex(network="eth", dex="sushiswap")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4166,7 +4156,7 @@ To query all the top pools based on the provided network
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.top_pools_network(network="some example string")
+result = client.onchain.with_raw_response.top_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4177,7 +4167,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.onchain.with_raw_response.top_pools_network(network="some example string")
+result = await async_client.onchain.with_raw_response.top_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4329,7 +4319,7 @@ To query the trending pools based on the provided network
 **Sync**
 
 ```python
-result = client.onchain.with_raw_response.trending_pools_network(network="some example string")
+result = client.onchain.with_raw_response.trending_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4340,7 +4330,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.onchain.with_raw_response.trending_pools_network(network="some example string")
+result = await async_client.onchain.with_raw_response.trending_pools_network(network="eth")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Pool
@@ -4415,7 +4405,7 @@ To query public companies' and governments' cryptocurrency holdings by entity ID
 **Sync**
 
 ```python
-result = client.public_treasury_api.with_raw_response.public_treasury_entity(entity_id="some example string")
+result = client.public_treasury_api.with_raw_response.public_treasury_entity(entity_id="strategy")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type PublicTreasuryEntity
@@ -4426,9 +4416,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.public_treasury_api.with_raw_response.public_treasury_entity(
-    entity_id="some example string"
-)
+result = await async_client.public_treasury_api.with_raw_response.public_treasury_entity(entity_id="strategy")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type PublicTreasuryEntity
@@ -4498,7 +4486,7 @@ To query historical cryptocurrency holdings chart of public companies and govern
 
 ```python
 result = client.public_treasury_api.with_raw_response.public_treasury_entity_chart(
-    entity_id="some example string", coin_id="some example string", days="some example string"
+    entity_id="strategy", coin_id="bitcoin", days="365"
 )
 match result:
     case Success(payload=payload):
@@ -4511,7 +4499,7 @@ match result:
 
 ```python
 result = await async_client.public_treasury_api.with_raw_response.public_treasury_entity_chart(
-    entity_id="some example string", coin_id="some example string", days="some example string"
+    entity_id="strategy", coin_id="bitcoin", days="365"
 )
 match result:
     case Success(payload=payload):
@@ -4559,7 +4547,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def public_treasury_transaction_history(*, entity_id: str = "strategy", per_page: int | None = None, page: int | None = None, order: Order6OrStr | None = None, coin_ids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PublicTreasuryTransactionHistory, RawError]</code></summary>
+<summary><code>def public_treasury_transaction_history(*, entity_id: str = "strategy", per_page: int | None = None, page: int | None = None, order: OrderPublicTreasuryTransactionHistoryOrStr | None = None, coin_ids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[PublicTreasuryTransactionHistory, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4582,9 +4570,7 @@ To query public companies' and governments' cryptocurrency transaction history b
 **Sync**
 
 ```python
-result = client.public_treasury_api.with_raw_response.public_treasury_transaction_history(
-    entity_id="some example string"
-)
+result = client.public_treasury_api.with_raw_response.public_treasury_transaction_history(entity_id="strategy")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type PublicTreasuryTransactionHistory
@@ -4596,7 +4582,7 @@ match result:
 
 ```python
 result = await async_client.public_treasury_api.with_raw_response.public_treasury_transaction_history(
-    entity_id="some example string"
+    entity_id="strategy"
 )
 match result:
     case Success(payload=payload):
@@ -4618,7 +4604,7 @@ match result:
 | <code>entity_id</code> | <code>str</code> | Public company or government entity ID. <br>*refers to /reference/entities-list.<br>**Default**: <code>"strategy"</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Default value: 100 <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order6OrStr](coin_gecko/models/enums/order6.py) \| None</code> | Sort order of transactions. <br>Default: `date_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderPublicTreasuryTransactionHistoryOrStr](coin_gecko/models/enums/order_public_treasury_transaction_history.py) \| None</code> | Sort order of transactions. <br>Default: `date_desc`<br>**Default**: <code>None</code> |
 | <code>coin_ids</code> | <code>str \| None</code> | Filter transactions by coin IDs, comma-separated if querying more than 1 coin. <br>*refers to /reference/coins-list.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -4831,7 +4817,7 @@ To query the prices of one or more coins by using their unique Coin API IDs, sym
 **Sync**
 
 ```python
-result = client.simple.with_raw_response.simple_price(vs_currencies="some example string")
+result = client.simple.with_raw_response.simple_price(vs_currencies="usd")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type dict[str, SimplePrice]
@@ -4842,7 +4828,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.simple.with_raw_response.simple_price(vs_currencies="some example string")
+result = await async_client.simple.with_raw_response.simple_price(vs_currencies="usd")
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type dict[str, SimplePrice]
@@ -4996,7 +4982,7 @@ To query one or more token prices by using their token contract addresses
 
 ```python
 result = client.simple.with_raw_response.simple_token_price(
-    id_="some example string", contract_addresses="some example string", vs_currencies="some example string"
+    id_="ethereum", contract_addresses="0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", vs_currencies="usd"
 )
 match result:
     case Success(payload=payload):
@@ -5009,7 +4995,7 @@ match result:
 
 ```python
 result = await async_client.simple.with_raw_response.simple_token_price(
-    id_="some example string", contract_addresses="some example string", vs_currencies="some example string"
+    id_="ethereum", contract_addresses="0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", vs_currencies="usd"
 )
 match result:
     case Success(payload=payload):

@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
 from ..models.entities_list import EntitiesList
 from ..models.enums.entity import Entity, EntityOrStr
 from ..models.enums.entity_type import EntityTypeOrStr
-from ..models.enums.order5 import Order5OrStr
+from ..models.enums.order_companies_public_treasury import OrderCompaniesPublicTreasuryOrStr
 from ..models.unions.public_treasury import PublicTreasury
 from ..server.server import Server
 
@@ -35,7 +36,7 @@ class Entities:
         coin_id: str = "bitcoin",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order5OrStr | None = None,
+        order: OrderCompaniesPublicTreasuryOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> PublicTreasury:
         """To query public companies' and governments' cryptocurrency holdings by coin ID
@@ -109,8 +110,8 @@ class AsyncEntities:
         coin_id: str = "bitcoin",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order5OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        order: OrderCompaniesPublicTreasuryOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublicTreasury:
         """To query public companies' and governments' cryptocurrency holdings by coin ID
 
@@ -145,7 +146,7 @@ class AsyncEntities:
         entity_type: EntityTypeOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[EntitiesList]:
         """To query all the supported entities on CoinGecko with entity ID, name, symbol, and country
 
@@ -180,7 +181,7 @@ class EntitiesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         coin_id: str = "bitcoin",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order5OrStr | None = None,
+        order: OrderCompaniesPublicTreasuryOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasury, RawError]:
         """To query public companies' and governments' cryptocurrency holdings by coin ID
@@ -203,7 +204,7 @@ class EntitiesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             query_params=[
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
-                param[Order5OrStr | None]("order", order),
+                param[OrderCompaniesPublicTreasuryOrStr | None]("order", order),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=json_decoder[PublicTreasury],
@@ -253,8 +254,8 @@ class AsyncEntitiesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         coin_id: str = "bitcoin",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order5OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        order: OrderCompaniesPublicTreasuryOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasury, RawError]:
         """To query public companies' and governments' cryptocurrency holdings by coin ID
 
@@ -276,7 +277,7 @@ class AsyncEntitiesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             query_params=[
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
-                param[Order5OrStr | None]("order", order),
+                param[OrderCompaniesPublicTreasuryOrStr | None]("order", order),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=async_json_decoder[PublicTreasury],
@@ -290,7 +291,7 @@ class AsyncEntitiesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         entity_type: EntityTypeOrStr | None = None,
         per_page: int | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[EntitiesList], RawError]:
         """To query all the supported entities on CoinGecko with entity ID, name, symbol, and country
 

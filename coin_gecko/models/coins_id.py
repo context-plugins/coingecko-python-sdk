@@ -4,15 +4,21 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .categories_detail import CategoriesDetail, CategoriesDetailDict
-from .community_data1 import CommunityData1, CommunityData1Dict
-from .detail_platforms1 import DetailPlatforms1, DetailPlatforms1Dict
-from .developer_data1 import DeveloperData1, DeveloperData1Dict
+from .community_data_with_telegram_channel_user_count import (
+    CommunityDataWithTelegramChannelUserCount,
+    CommunityDataWithTelegramChannelUserCountDict,
+)
+from .detail_platforms_coins_id import DetailPlatformsCoinsId, DetailPlatformsCoinsIdDict
+from .developer_data_with_last4_weeks_commit_activity_series import (
+    DeveloperDataWithLast4WeeksCommitActivitySeries,
+    DeveloperDataWithLast4WeeksCommitActivitySeriesDict,
+)
 from .ico_data import IcoData, IcoDataDict
-from .image1 import Image1, Image1Dict
+from .image_with_large import ImageWithLarge, ImageWithLargeDict
 from .links import Links, LinksDict
-from .market_data1 import MarketData1, MarketData1Dict
+from .market_data_with_total_value_locked import MarketDataWithTotalValueLocked, MarketDataWithTotalValueLockedDict
 from .status_update import StatusUpdate, StatusUpdateDict
-from .ticker1 import Ticker1, Ticker1Dict
+from .ticker_without_cost_to_move_up_usd import TickerWithoutCostToMoveUpUsd, TickerWithoutCostToMoveUpUsdDict
 
 
 class CoinsId(SdkBaseModel):
@@ -34,7 +40,7 @@ class CoinsId(SdkBaseModel):
     platforms: dict[str, str]
     """Coin asset platform and contract address"""
 
-    detail_platforms: dict[str, DetailPlatforms1]
+    detail_platforms: dict[str, DetailPlatformsCoinsId]
     """Detailed coin asset platform and contract address"""
 
     block_time_in_minutes: float
@@ -70,7 +76,7 @@ class CoinsId(SdkBaseModel):
     links: Links
     """Links"""
 
-    image: Image1
+    image: ImageWithLarge
     """Coin image URL"""
 
     country_origin: str
@@ -97,13 +103,13 @@ class CoinsId(SdkBaseModel):
     market_cap_rank_with_rehypothecated: int | None
     """Market cap rank including rehypothecated tokens"""
 
-    market_data: Optional[MarketData1] = UNSET
+    market_data: Optional[MarketDataWithTotalValueLocked] = UNSET
     """Market data"""
 
-    community_data: Optional[CommunityData1] = UNSET
+    community_data: Optional[CommunityDataWithTelegramChannelUserCount] = UNSET
     """Community data"""
 
-    developer_data: Optional[DeveloperData1] = UNSET
+    developer_data: Optional[DeveloperDataWithLast4WeeksCommitActivitySeries] = UNSET
     """Developer data"""
 
     status_updates: list[StatusUpdate]
@@ -112,7 +118,7 @@ class CoinsId(SdkBaseModel):
     last_updated: str
     """Last updated timestamp"""
 
-    tickers: Optional[list[Ticker1]] = UNSET
+    tickers: Optional[list[TickerWithoutCostToMoveUpUsd]] = UNSET
     """Tickers"""
 
 
@@ -123,7 +129,7 @@ class CoinsIdDict(TypedDict):
     web_slug: str
     asset_platform_id: str | None
     platforms: dict[str, str]
-    detail_platforms: dict[str, DetailPlatforms1Dict]
+    detail_platforms: dict[str, DetailPlatformsCoinsIdDict]
     block_time_in_minutes: float
     hashing_algorithm: str | None
     categories: list[str]
@@ -135,7 +141,7 @@ class CoinsIdDict(TypedDict):
     localization: NotRequired[dict[str, str]]
     description: dict[str, str]
     links: LinksDict
-    image: Image1Dict
+    image: ImageWithLargeDict
     country_origin: str
     genesis_date: str | None
     sentiment_votes_up_percentage: float | None
@@ -144,9 +150,9 @@ class CoinsIdDict(TypedDict):
     watchlist_portfolio_users: float
     market_cap_rank: int | None
     market_cap_rank_with_rehypothecated: int | None
-    market_data: NotRequired[MarketData1Dict]
-    community_data: NotRequired[CommunityData1Dict]
-    developer_data: NotRequired[DeveloperData1Dict]
+    market_data: NotRequired[MarketDataWithTotalValueLockedDict]
+    community_data: NotRequired[CommunityDataWithTelegramChannelUserCountDict]
+    developer_data: NotRequired[DeveloperDataWithLast4WeeksCommitActivitySeriesDict]
     status_updates: list[StatusUpdateDict]
     last_updated: str
-    tickers: NotRequired[list[Ticker1Dict]]
+    tickers: NotRequired[list[TickerWithoutCostToMoveUpUsdDict]]

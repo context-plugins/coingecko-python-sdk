@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data8 import Data8, Data8Dict
+from .data_trades import DataTrades, DataTradesDict
 
 
 class Trades(SdkBaseModel):
-    data: list[Data8]
+    data: list[DataTrades]
 
 
 class TradesDict(TypedDict):
-    data: list[Data8Dict]
+    data: list[DataTradesDict]

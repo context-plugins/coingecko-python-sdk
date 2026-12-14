@@ -4,13 +4,13 @@
 
 Accessor: `client.derivatives` · Source: `coin_gecko/apis/derivatives.py` · 4 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.derivatives.derivatives_exchanges
 
 - **Route**: `GET /derivatives/exchanges`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def derivatives_exchanges(*, order: Order4OrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def derivatives_exchanges(*, order: OrderDerivativesExchangesOrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `order` — query · `per_page` — query · `page` — query
 - **Returns (parsed)**: `list[DerivativesExchange]`
 - **Returns (raw)**: `ApiResult[list[DerivativesExchange], RawError]`
@@ -18,7 +18,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Order4OrStr` | `coin_gecko/models/enums/order4.py` |
+| `OrderDerivativesExchangesOrStr` | `coin_gecko/models/enums/order_derivatives_exchanges.py` |
 | `DerivativesExchange` | `coin_gecko/models/derivatives_exchange.py` |
 
 ### client.derivatives.derivatives_exchanges_id

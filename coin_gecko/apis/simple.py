@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -163,7 +164,7 @@ class AsyncSimple:
         include_24hr_change: bool | None = None,
         include_last_updated_at: bool | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> dict[str, SimplePrice]:
         """To query the prices of one or more coins by using their unique Coin API IDs, symbols, or names
 
@@ -204,7 +205,9 @@ class AsyncSimple:
             ),
         )
 
-    async def simple_supported_currencies(self, *, request_options: RequestOptionsOrDict | None = None) -> list[str]:
+    async def simple_supported_currencies(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[str]:
         """To query all the supported currencies on CoinGecko
 
         Args:
@@ -229,7 +232,7 @@ class AsyncSimple:
         include_24hr_change: bool | None = None,
         include_last_updated_at: bool | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> dict[str, SimplePrice]:
         """To query one or more token prices by using their token contract addresses
 
@@ -411,7 +414,7 @@ class AsyncSimpleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         include_24hr_change: bool | None = None,
         include_last_updated_at: bool | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, SimplePrice], RawError]:
         """To query the prices of one or more coins by using their unique Coin API IDs, symbols, or names
 
@@ -455,7 +458,7 @@ class AsyncSimpleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def simple_supported_currencies(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[str], RawError]:
         """To query all the supported currencies on CoinGecko
 
@@ -485,7 +488,7 @@ class AsyncSimpleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         include_24hr_change: bool | None = None,
         include_last_updated_at: bool | None = None,
         precision: PrecisionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[dict[str, SimplePrice], RawError]:
         """To query one or more token prices by using their token contract addresses
 

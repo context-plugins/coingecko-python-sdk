@@ -9,7 +9,7 @@
 > Source: [Coins](coin_gecko/apis/coins.py)
 
 <details>
-<summary><code>def coins_categories(*, order: Order2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Category1]</code></summary>
+<summary><code>def coins_categories(*, order: OrderCoinsCategoriesOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> list[CategoryCoinsCategories]</code></summary>
 
 <dl>
 <dd>
@@ -34,7 +34,7 @@ To query all the coins categories with market data (market cap, volume, etc.) on
 ```python
 try:
     response = client.coins.coins_categories()
-    # TODO: Handle 'response' of type list[Category1]
+    # TODO: Handle 'response' of type list[CategoryCoinsCategories]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -44,7 +44,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.coins.coins_categories()
-    # TODO: Handle 'response' of type list[Category1]
+    # TODO: Handle 'response' of type list[CategoryCoinsCategories]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -59,7 +59,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order2OrStr](coin_gecko/models/enums/order2.py) \| None</code> | Sort results by field. <br>Default: `market_cap_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCoinsCategoriesOrStr](coin_gecko/models/enums/order_coins_categories.py) \| None</code> | Sort results by field. <br>Default: `market_cap_desc`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -70,7 +70,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Category1](coin_gecko/models/category1.py)&#93;</code> -- List of coin categories with market data
+**OnSuccess**: <code>list&#91;[CategoryCoinsCategories](coin_gecko/models/category_coins_categories.py)&#93;</code> -- List of coin categories with market data
 
 **OnError**: <code>[ApiError](coin_gecko/core/exceptions.py)&#91;[RawError](coin_gecko/core/results.py)&#93;</code>
 
@@ -180,7 +180,9 @@ To query all the metadata (image, websites, socials, description, contract addre
 
 ```python
 try:
-    response = client.coins.coins_contract_address(id_="some example string", contract_address="some example string")
+    response = client.coins.coins_contract_address(
+        id_="ethereum", contract_address="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    )
     # TODO: Handle 'response' of type CoinsContractAddress
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -191,7 +193,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.coins.coins_contract_address(
-        id_="some example string", contract_address="some example string"
+        id_="ethereum", contract_address="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
     )
     # TODO: Handle 'response' of type CoinsContractAddress
 except ApiError as e:
@@ -339,7 +341,7 @@ To query the historical data (price, market cap, 24hrs volume, etc.) at a given 
 
 ```python
 try:
-    response = client.coins.coins_id_history(id_="some example string", date="some example string")
+    response = client.coins.coins_id_history(id_="bitcoin", date="30-12-2025")
     # TODO: Handle 'response' of type CoinsIdHistory
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -349,7 +351,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.coins.coins_id_history(id_="some example string", date="some example string")
+    response = await async_client.coins.coins_id_history(id_="bitcoin", date="30-12-2025")
     # TODO: Handle 'response' of type CoinsIdHistory
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -415,9 +417,7 @@ To get the historical chart data of a coin including time in UNIX, price, market
 
 ```python
 try:
-    response = client.coins.coins_id_market_chart(
-        id_="some example string", vs_currency="some example string", days="some example string"
-    )
+    response = client.coins.coins_id_market_chart(id_="bitcoin", vs_currency="usd", days="1")
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -427,9 +427,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.coins.coins_id_market_chart(
-        id_="some example string", vs_currency="some example string", days="some example string"
-    )
+    response = await async_client.coins.coins_id_market_chart(id_="bitcoin", vs_currency="usd", days="1")
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -498,7 +496,7 @@ To get the historical chart data of a coin within certain time range in UNIX alo
 ```python
 try:
     response = client.coins.coins_id_market_chart_range(
-        id_="some example string", vs_currency="some example string", from_=1, to=1
+        id_="bitcoin", vs_currency="usd", from_=1767024000, to=1777564800
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -510,7 +508,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.coins.coins_id_market_chart_range(
-        id_="some example string", vs_currency="some example string", from_=1, to=1
+        id_="bitcoin", vs_currency="usd", from_=1767024000, to=1777564800
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -579,7 +577,7 @@ To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coi
 
 ```python
 try:
-    response = client.coins.coins_id_ohlc(id_="some example string", vs_currency="some example string", days=Days._1)
+    response = client.coins.coins_id_ohlc(id_="bitcoin", vs_currency="usd", days=Days._1)
     # TODO: Handle 'response' of type list[list[float]]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -589,9 +587,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.coins.coins_id_ohlc(
-        id_="some example string", vs_currency="some example string", days=Days._1
-    )
+    response = await async_client.coins.coins_id_ohlc(id_="bitcoin", vs_currency="usd", days=Days._1)
     # TODO: Handle 'response' of type list[list[float]]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -634,7 +630,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: Order1OrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> CoinsIdTickers</code></summary>
+<summary><code>def coins_id_tickers(*, id_: str = "bitcoin", exchange_ids: str | None = None, include_exchange_logo: bool | None = None, page: int | None = None, order: OrderCoinsIdTickersOrStr | None = None, depth: bool | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> CoinsIdTickers</code></summary>
 
 <dl>
 <dd>
@@ -658,7 +654,7 @@ To query the coin tickers on both centralized exchange (CEX) and decentralized e
 
 ```python
 try:
-    response = client.coins.coins_id_tickers(id_="some example string")
+    response = client.coins.coins_id_tickers(id_="bitcoin")
     # TODO: Handle 'response' of type CoinsIdTickers
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -668,7 +664,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.coins.coins_id_tickers(id_="some example string")
+    response = await async_client.coins.coins_id_tickers(id_="bitcoin")
     # TODO: Handle 'response' of type CoinsIdTickers
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -688,7 +684,7 @@ except ApiError as e:
 | <code>exchange_ids</code> | <code>str \| None</code> | Exchange ID. <br>*refers to /reference/exchanges-list<br>**Default**: <code>None</code> |
 | <code>include_exchange_logo</code> | <code>bool \| None</code> | Include exchange logo. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order1OrStr](coin_gecko/models/enums/order1.py) \| None</code> | Sort the order of responses. <br>Default: trust_score_desc<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCoinsIdTickersOrStr](coin_gecko/models/enums/order_coins_id_tickers.py) \| None</code> | Sort the order of responses. <br>Default: trust_score_desc<br>**Default**: <code>None</code> |
 | <code>depth</code> | <code>bool \| None</code> | Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>dex_pair_format</code> | <code>[DexPairFormatOrStr](coin_gecko/models/enums/dex_pair_format.py) \| None</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -813,7 +809,7 @@ To query all the supported coins with price, market cap, volume and market relat
 
 ```python
 try:
-    response = client.coins.coins_markets(vs_currency="some example string")
+    response = client.coins.coins_markets(vs_currency="usd")
     # TODO: Handle 'response' of type list[CoinsMarket]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -823,7 +819,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.coins.coins_markets(vs_currency="some example string")
+    response = await async_client.coins.coins_markets(vs_currency="usd")
     # TODO: Handle 'response' of type list[CoinsMarket]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -901,10 +897,7 @@ To get the historical chart data including time in UNIX, price, market cap and 2
 ```python
 try:
     response = client.coins.contract_address_market_chart(
-        id_="some example string",
-        contract_address="some example string",
-        vs_currency="some example string",
-        days="some example string",
+        id_="ethereum", contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", vs_currency="usd", days="1"
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -916,10 +909,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.coins.contract_address_market_chart(
-        id_="some example string",
-        contract_address="some example string",
-        vs_currency="some example string",
-        days="some example string",
+        id_="ethereum", contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", vs_currency="usd", days="1"
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -990,11 +980,11 @@ To get the historical chart data within certain time range in UNIX along with pr
 ```python
 try:
     response = client.coins.contract_address_market_chart_range(
-        id_="some example string",
-        contract_address="some example string",
-        vs_currency="some example string",
-        from_=1,
-        to=1,
+        id_="ethereum",
+        contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        vs_currency="usd",
+        from_=1767024000,
+        to=1777564800,
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -1006,11 +996,11 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.coins.contract_address_market_chart_range(
-        id_="some example string",
-        contract_address="some example string",
-        vs_currency="some example string",
-        from_=1,
-        to=1,
+        id_="ethereum",
+        contract_address="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        vs_currency="usd",
+        from_=1767024000,
+        to=1777564800,
     )
     # TODO: Handle 'response' of type CoinsMarketChart
 except ApiError as e:
@@ -1060,7 +1050,7 @@ except ApiError as e:
 > Source: [Derivatives](coin_gecko/apis/derivatives.py)
 
 <details>
-<summary><code>def derivatives_exchanges(*, order: Order4OrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> list[DerivativesExchange]</code></summary>
+<summary><code>def derivatives_exchanges(*, order: OrderDerivativesExchangesOrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> list[DerivativesExchange]</code></summary>
 
 <dl>
 <dd>
@@ -1110,7 +1100,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order4OrStr](coin_gecko/models/enums/order4.py) \| None</code> | Sort order of responses. <br>Default: `open_interest_btc_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderDerivativesExchangesOrStr](coin_gecko/models/enums/order_derivatives_exchanges.py) \| None</code> | Sort order of responses. <br>Default: `open_interest_btc_desc`<br>**Default**: <code>None</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -1160,7 +1150,7 @@ To query the derivatives exchange's related data (name, open interest, trade vol
 
 ```python
 try:
-    response = client.derivatives.derivatives_exchanges_id(id_="some example string")
+    response = client.derivatives.derivatives_exchanges_id(id_="binance_futures")
     # TODO: Handle 'response' of type DerivativesExchangesId
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1170,7 +1160,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.derivatives.derivatives_exchanges_id(id_="some example string")
+    response = await async_client.derivatives.derivatives_exchanges_id(id_="binance_futures")
     # TODO: Handle 'response' of type DerivativesExchangesId
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1361,7 +1351,7 @@ except ApiError as e:
 > Source: [Entities](coin_gecko/apis/entities.py)
 
 <details>
-<summary><code>def companies_public_treasury(*, entity: EntityOrStr = Entity.COMPANIES, coin_id: str = "bitcoin", per_page: int | None = None, page: int | None = None, order: Order5OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> PublicTreasury</code></summary>
+<summary><code>def companies_public_treasury(*, entity: EntityOrStr = Entity.COMPANIES, coin_id: str = "bitcoin", per_page: int | None = None, page: int | None = None, order: OrderCompaniesPublicTreasuryOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> PublicTreasury</code></summary>
 
 <dl>
 <dd>
@@ -1385,7 +1375,7 @@ To query public companies' and governments' cryptocurrency holdings by coin ID
 
 ```python
 try:
-    response = client.entities.companies_public_treasury(entity=Entity.COMPANIES, coin_id="some example string")
+    response = client.entities.companies_public_treasury(entity=Entity.COMPANIES, coin_id="bitcoin")
     # TODO: Handle 'response' of type PublicTreasury
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1395,9 +1385,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.entities.companies_public_treasury(
-        entity=Entity.COMPANIES, coin_id="some example string"
-    )
+    response = await async_client.entities.companies_public_treasury(entity=Entity.COMPANIES, coin_id="bitcoin")
     # TODO: Handle 'response' of type PublicTreasury
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1417,7 +1405,7 @@ except ApiError as e:
 | <code>coin_id</code> | <code>str</code> | Coin ID. <br>e.g. `bitcoin`, `ethereum`, `solana`, `binancecoin`<br>**Default**: <code>"bitcoin"</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Default value: 250 <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order5OrStr](coin_gecko/models/enums/order5.py) \| None</code> | Sort order for results. <br>Default: `total_holdings_usd_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderCompaniesPublicTreasuryOrStr](coin_gecko/models/enums/order_companies_public_treasury.py) \| None</code> | Sort order for results. <br>Default: `total_holdings_usd_desc`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -1594,7 +1582,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def exchanges(*, per_page: float | None = None, page: float | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Exchange1]</code></summary>
+<summary><code>def exchanges(*, per_page: float | None = None, page: float | None = None, request_options: RequestOptionsOrDict | None = None) -> list[ExchangeExchanges]</code></summary>
 
 <dl>
 <dd>
@@ -1619,7 +1607,7 @@ To query all the supported exchanges with exchanges' data (ID, name, country, et
 ```python
 try:
     response = client.exchanges.exchanges()
-    # TODO: Handle 'response' of type list[Exchange1]
+    # TODO: Handle 'response' of type list[ExchangeExchanges]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -1629,7 +1617,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.exchanges.exchanges()
-    # TODO: Handle 'response' of type list[Exchange1]
+    # TODO: Handle 'response' of type list[ExchangeExchanges]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -1656,7 +1644,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Exchange1](coin_gecko/models/exchange1.py)&#93;</code> -- List of exchanges with data
+**OnSuccess**: <code>list&#91;[ExchangeExchanges](coin_gecko/models/exchange_exchanges.py)&#93;</code> -- List of exchanges with data
 
 **OnError**: <code>[ApiError](coin_gecko/core/exceptions.py)&#91;[RawError](coin_gecko/core/results.py)&#93;</code>
 
@@ -1693,7 +1681,7 @@ To query exchange's data (name, year established, country, etc.), exchange volum
 
 ```python
 try:
-    response = client.exchanges.exchanges_id(id_="some example string")
+    response = client.exchanges.exchanges_id(id_="binance")
     # TODO: Handle 'response' of type ExchangesId
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1703,7 +1691,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.exchanges.exchanges_id(id_="some example string")
+    response = await async_client.exchanges.exchanges_id(id_="binance")
     # TODO: Handle 'response' of type ExchangesId
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1744,7 +1732,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: Order3OrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> CoinsIdTickers</code></summary>
+<summary><code>def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: OrderExchangesIdTickersOrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> CoinsIdTickers</code></summary>
 
 <dl>
 <dd>
@@ -1768,7 +1756,7 @@ To query exchange's tickers based on exchange's ID
 
 ```python
 try:
-    response = client.exchanges.exchanges_id_tickers(id_="some example string")
+    response = client.exchanges.exchanges_id_tickers(id_="binance")
     # TODO: Handle 'response' of type CoinsIdTickers
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1778,7 +1766,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.exchanges.exchanges_id_tickers(id_="some example string")
+    response = await async_client.exchanges.exchanges_id_tickers(id_="binance")
     # TODO: Handle 'response' of type CoinsIdTickers
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1799,7 +1787,7 @@ except ApiError as e:
 | <code>include_exchange_logo</code> | <code>bool \| None</code> | Include exchange logo. <br>Default: false<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>float \| None</code> | Page through results.<br>**Default**: <code>None</code> |
 | <code>depth</code> | <code>bool \| None</code> | Include 2% orderbook depth (cost_to_move_up_usd and cost_to_move_down_usd). <br>Default: false<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order3OrStr](coin_gecko/models/enums/order3.py) \| None</code> | Sort the order of responses. <br>Default: `trust_score_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderExchangesIdTickersOrStr](coin_gecko/models/enums/order_exchanges_id_tickers.py) \| None</code> | Sort the order of responses. <br>Default: `trust_score_desc`<br>**Default**: <code>None</code> |
 | <code>dex_pair_format</code> | <code>[DexPairFormatOrStr](coin_gecko/models/enums/dex_pair_format.py) \| None</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -1848,7 +1836,7 @@ To query the historical volume chart data with time in UNIX and trading volume d
 
 ```python
 try:
-    response = client.exchanges.exchanges_id_volume_chart(id_="some example string", days=Days._1)
+    response = client.exchanges.exchanges_id_volume_chart(id_="binance", days=Days._1)
     # TODO: Handle 'response' of type list[list[ExchangeVolumeChart]]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -1858,7 +1846,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.exchanges.exchanges_id_volume_chart(id_="some example string", days=Days._1)
+    response = await async_client.exchanges.exchanges_id_volume_chart(id_="binance", days=Days._1)
     # TODO: Handle 'response' of type list[list[ExchangeVolumeChart]]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2298,7 +2286,7 @@ To get full list of tokens of a blockchain network (asset platform) that is supp
 
 ```python
 try:
-    response = client.misc.token_lists(asset_platform_id="some example string")
+    response = client.misc.token_lists(asset_platform_id="ethereum")
     # TODO: Handle 'response' of type TokenLists
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2308,7 +2296,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.misc.token_lists(asset_platform_id="some example string")
+    response = await async_client.misc.token_lists(asset_platform_id="ethereum")
     # TODO: Handle 'response' of type TokenLists
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2352,7 +2340,7 @@ except ApiError as e:
 > Source: [Nfts](coin_gecko/apis/nfts.py)
 
 <details>
-<summary><code>def nfts_contract_address(*, asset_platform_id: str = "ethereum", contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8", request_options: RequestOptionsOrDict | None = None) -> Nftdata</code></summary>
+<summary><code>def nfts_contract_address(*, asset_platform_id: str = "ethereum", contract_address: str = "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8", request_options: RequestOptionsOrDict | None = None) -> NftData</code></summary>
 
 <dl>
 <dd>
@@ -2377,9 +2365,9 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 ```python
 try:
     response = client.nfts.nfts_contract_address(
-        asset_platform_id="some example string", contract_address="some example string"
+        asset_platform_id="ethereum", contract_address="0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"
     )
-    # TODO: Handle 'response' of type Nftdata
+    # TODO: Handle 'response' of type NftData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2389,9 +2377,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.nfts.nfts_contract_address(
-        asset_platform_id="some example string", contract_address="some example string"
+        asset_platform_id="ethereum", contract_address="0xBd3531dA5CF5857e7CfAA92426877b022e612cf8"
     )
-    # TODO: Handle 'response' of type Nftdata
+    # TODO: Handle 'response' of type NftData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2418,7 +2406,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Nftdata](coin_gecko/models/nftdata.py)</code> -- NFT collection data
+**OnSuccess**: <code>[NftData](coin_gecko/models/nft_data.py)</code> -- NFT collection data
 
 **OnError**: <code>[ApiError](coin_gecko/core/exceptions.py)&#91;[RawError](coin_gecko/core/results.py)&#93;</code>
 
@@ -2431,7 +2419,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def nfts_id(*, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> Nftdata</code></summary>
+<summary><code>def nfts_id(*, id_: str = "pudgy-penguins", request_options: RequestOptionsOrDict | None = None) -> NftData</code></summary>
 
 <dl>
 <dd>
@@ -2455,8 +2443,8 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 
 ```python
 try:
-    response = client.nfts.nfts_id(id_="some example string")
-    # TODO: Handle 'response' of type Nftdata
+    response = client.nfts.nfts_id(id_="pudgy-penguins")
+    # TODO: Handle 'response' of type NftData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2465,8 +2453,8 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.nfts.nfts_id(id_="some example string")
-    # TODO: Handle 'response' of type Nftdata
+    response = await async_client.nfts.nfts_id(id_="pudgy-penguins")
+    # TODO: Handle 'response' of type NftData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2492,7 +2480,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Nftdata](coin_gecko/models/nftdata.py)</code> -- NFT collection data
+**OnSuccess**: <code>[NftData](coin_gecko/models/nft_data.py)</code> -- NFT collection data
 
 **OnError**: <code>[ApiError](coin_gecko/core/exceptions.py)&#91;[RawError](coin_gecko/core/results.py)&#93;</code>
 
@@ -2505,7 +2493,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def nfts_list(*, order: Order7OrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> list[NftsList]</code></summary>
+<summary><code>def nfts_list(*, order: OrderNftsListOrStr | None = None, per_page: int | None = None, page: int | None = None, request_options: RequestOptionsOrDict | None = None) -> list[NfTsList]</code></summary>
 
 <dl>
 <dd>
@@ -2530,7 +2518,7 @@ To query all supported NFTs with ID, contract address, name, asset platform ID a
 ```python
 try:
     response = client.nfts.nfts_list()
-    # TODO: Handle 'response' of type list[NftsList]
+    # TODO: Handle 'response' of type list[NfTsList]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2540,7 +2528,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.nfts.nfts_list()
-    # TODO: Handle 'response' of type list[NftsList]
+    # TODO: Handle 'response' of type list[NfTsList]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -2555,7 +2543,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order</code> | <code>[Order7OrStr](coin_gecko/models/enums/order7.py) \| None</code> | Sort order of responses.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderNftsListOrStr](coin_gecko/models/enums/order_nfts_list.py) \| None</code> | Sort order of responses.<br>**Default**: <code>None</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -2568,7 +2556,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[NftsList](coin_gecko/models/nfts_list.py)&#93;</code> -- List of supported NFTs
+**OnSuccess**: <code>list&#91;[NfTsList](coin_gecko/models/nf_ts_list.py)&#93;</code> -- List of supported NFTs
 
 **OnError**: <code>[ApiError](coin_gecko/core/exceptions.py)&#91;[RawError](coin_gecko/core/results.py)&#93;</code>
 
@@ -2609,7 +2597,7 @@ To query all the supported decentralized exchanges (DEXs) based on the provided 
 
 ```python
 try:
-    response = client.onchain.dexes_list(network="some example string")
+    response = client.onchain.dexes_list(network="eth")
     # TODO: Handle 'response' of type DexesList
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2619,7 +2607,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.dexes_list(network="some example string")
+    response = await async_client.onchain.dexes_list(network="eth")
     # TODO: Handle 'response' of type DexesList
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2760,7 +2748,7 @@ To query all the latest pools based on the provided network
 
 ```python
 try:
-    response = client.onchain.latest_pools_network(network="some example string")
+    response = client.onchain.latest_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2770,7 +2758,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.latest_pools_network(network="some example string")
+    response = await async_client.onchain.latest_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2911,7 +2899,9 @@ To get token price based on the provided token contract address on a network
 
 ```python
 try:
-    response = client.onchain.onchain_simple_price(network="some example string", addresses="some example string")
+    response = client.onchain.onchain_simple_price(
+        network="eth", addresses="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    )
     # TODO: Handle 'response' of type OnchainSimplePrice
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -2922,7 +2912,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.onchain_simple_price(
-        network="some example string", addresses="some example string"
+        network="eth", addresses="0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
     )
     # TODO: Handle 'response' of type OnchainSimplePrice
 except ApiError as e:
@@ -2994,7 +2984,7 @@ To query the specific pool based on the provided network and pool address
 
 ```python
 try:
-    response = client.onchain.pool_address(network="some example string", address="some example string")
+    response = client.onchain.pool_address(network="eth", address="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640")
     # TODO: Handle 'response' of type PoolAddressData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3004,7 +2994,9 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.pool_address(network="some example string", address="some example string")
+    response = await async_client.onchain.pool_address(
+        network="eth", address="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+    )
     # TODO: Handle 'response' of type PoolAddressData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3073,7 +3065,7 @@ To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the p
 ```python
 try:
     response = client.onchain.pool_ohlcv_contract_address(
-        network="some example string", pool_address="some example string", timeframe=Timeframe.DAY
+        network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553", timeframe=Timeframe.DAY
     )
     # TODO: Handle 'response' of type Ohlcv
 except ApiError as e:
@@ -3085,7 +3077,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.pool_ohlcv_contract_address(
-        network="some example string", pool_address="some example string", timeframe=Timeframe.DAY
+        network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553", timeframe=Timeframe.DAY
     )
     # TODO: Handle 'response' of type Ohlcv
 except ApiError as e:
@@ -3134,7 +3126,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: Include2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> PoolTokensInfo</code></summary>
+<summary><code>def pool_token_info_contract_address(*, network: str = "solana", pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt", include: IncludePoolTokenInfoContractAddressOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> PoolTokensInfo</code></summary>
 
 <dl>
 <dd>
@@ -3159,7 +3151,7 @@ To query pool metadata (base and quote token details, image, socials, websites, 
 ```python
 try:
     response = client.onchain.pool_token_info_contract_address(
-        network="some example string", pool_address="some example string"
+        network="solana", pool_address="8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"
     )
     # TODO: Handle 'response' of type PoolTokensInfo
 except ApiError as e:
@@ -3171,7 +3163,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.pool_token_info_contract_address(
-        network="some example string", pool_address="some example string"
+        network="solana", pool_address="8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"
     )
     # TODO: Handle 'response' of type PoolTokensInfo
 except ApiError as e:
@@ -3190,7 +3182,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>network</code> | <code>str</code> | Network ID. <br>*refers to /reference/networks-list.<br>**Default**: <code>"solana"</code> |
 | <code>pool_address</code> | <code>str</code> | Pool contract address.<br>**Default**: <code>"8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"</code> |
-| <code>include</code> | <code>[Include2OrStr](coin_gecko/models/enums/include2.py) \| None</code> | Attributes to include.<br>**Default**: <code>None</code> |
+| <code>include</code> | <code>[IncludePoolTokenInfoContractAddressOrStr](coin_gecko/models/enums/include_pool_token_info_contract_address.py) \| None</code> | Attributes to include.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -3239,7 +3231,7 @@ To query the last 300 trades in the past 24 hours based on the provided pool add
 ```python
 try:
     response = client.onchain.pool_trades_contract_address(
-        network="some example string", pool_address="some example string"
+        network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553"
     )
     # TODO: Handle 'response' of type Trades
 except ApiError as e:
@@ -3251,7 +3243,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.pool_trades_contract_address(
-        network="some example string", pool_address="some example string"
+        network="eth", pool_address="0x06da0fd433c1a5d7a4faa01111c044910a184553"
     )
     # TODO: Handle 'response' of type Trades
 except ApiError as e:
@@ -3319,7 +3311,7 @@ To query multiple pools based on the provided network and pool addresses
 
 ```python
 try:
-    response = client.onchain.pools_addresses(network="some example string", addresses="some example string")
+    response = client.onchain.pools_addresses(network="eth", addresses="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640")
     # TODO: Handle 'response' of type MultiPoolAddressData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3330,7 +3322,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.pools_addresses(
-        network="some example string", addresses="some example string"
+        network="eth", addresses="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
     )
     # TODO: Handle 'response' of type MultiPoolAddressData
 except ApiError as e:
@@ -3476,7 +3468,9 @@ To query specific token data based on the provided token contract address on a n
 
 ```python
 try:
-    response = client.onchain.token_data_contract_address(network="some example string", address="some example string")
+    response = client.onchain.token_data_contract_address(
+        network="eth", address="0xdac17f958d2ee523a2206206994597c13d831ec7"
+    )
     # TODO: Handle 'response' of type TokenData
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3487,7 +3481,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.token_data_contract_address(
-        network="some example string", address="some example string"
+        network="eth", address="0xdac17f958d2ee523a2206206994597c13d831ec7"
     )
     # TODO: Handle 'response' of type TokenData
 except ApiError as e:
@@ -3556,7 +3550,9 @@ To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, d
 
 ```python
 try:
-    response = client.onchain.token_info_contract_address(network="some example string", address="some example string")
+    response = client.onchain.token_info_contract_address(
+        network="solana", address="Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump"
+    )
     # TODO: Handle 'response' of type TokenInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3567,7 +3563,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.token_info_contract_address(
-        network="some example string", address="some example string"
+        network="solana", address="Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump"
     )
     # TODO: Handle 'response' of type TokenInfo
 except ApiError as e:
@@ -3634,7 +3630,8 @@ To query multiple tokens data based on the provided token contract addresses on 
 ```python
 try:
     response = client.onchain.tokens_data_contract_addresses(
-        network="some example string", addresses="some example string"
+        network="solana",
+        addresses="6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
     )
     # TODO: Handle 'response' of type MultiTokenData
 except ApiError as e:
@@ -3646,7 +3643,8 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.tokens_data_contract_addresses(
-        network="some example string", addresses="some example string"
+        network="solana",
+        addresses="6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
     )
     # TODO: Handle 'response' of type MultiTokenData
 except ApiError as e:
@@ -3691,7 +3689,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def tokens_info_recent_updated(*, include: Include3OrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None) -> TokenInfoRecentlyUpdated</code></summary>
+<summary><code>def tokens_info_recent_updated(*, include: IncludeTokensInfoRecentUpdatedOrStr | None = None, network: str | None = None, request_options: RequestOptionsOrDict | None = None) -> TokenInfoRecentlyUpdated</code></summary>
 
 <dl>
 <dd>
@@ -3741,7 +3739,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>include</code> | <code>[Include3OrStr](coin_gecko/models/enums/include3.py) \| None</code> | Attributes for related resources to include.<br>**Default**: <code>None</code> |
+| <code>include</code> | <code>[IncludeTokensInfoRecentUpdatedOrStr](coin_gecko/models/enums/include_tokens_info_recent_updated.py) \| None</code> | Attributes for related resources to include.<br>**Default**: <code>None</code> |
 | <code>network</code> | <code>str \| None</code> | Filter tokens by provided network. <br>*refers to /reference/networks-list.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -3766,7 +3764,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: Sort2OrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> Pool</code></summary>
+<summary><code>def top_pools_contract_address(*, network: str = "eth", token_address: str = "0xdac17f958d2ee523a2206206994597c13d831ec7", include: str | None = None, include_inactive_source: bool | None = None, page: int | None = None, sort: SortTopPoolsContractAddressOrStr | None = None, include_gt_community_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> Pool</code></summary>
 
 <dl>
 <dd>
@@ -3791,7 +3789,7 @@ To query top pools based on the provided token contract address on a network
 ```python
 try:
     response = client.onchain.top_pools_contract_address(
-        network="some example string", token_address="some example string"
+        network="eth", token_address="0xdac17f958d2ee523a2206206994597c13d831ec7"
     )
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
@@ -3803,7 +3801,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.onchain.top_pools_contract_address(
-        network="some example string", token_address="some example string"
+        network="eth", token_address="0xdac17f958d2ee523a2206206994597c13d831ec7"
     )
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
@@ -3825,7 +3823,7 @@ except ApiError as e:
 | <code>include</code> | <code>str \| None</code> | Attributes to include, comma-separated if more than one. <br>Available values: `base_token`, `quote_token`, `dex`<br>**Default**: <code>None</code> |
 | <code>include_inactive_source</code> | <code>bool \| None</code> | Include tokens from inactive pools using the most recent swap. <br>Default: `false`<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>sort</code> | <code>[Sort2OrStr](coin_gecko/models/enums/sort2.py) \| None</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc`<br>**Default**: <code>None</code> |
+| <code>sort</code> | <code>[SortTopPoolsContractAddressOrStr](coin_gecko/models/enums/sort_top_pools_contract_address.py) \| None</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc`<br>**Default**: <code>None</code> |
 | <code>include_gt_community_data</code> | <code>bool \| None</code> | Include GeckoTerminal community data (sentiment votes, suspicious reports). <br>Default: `false`<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -3874,7 +3872,7 @@ To query all the top pools based on the provided network and decentralized excha
 
 ```python
 try:
-    response = client.onchain.top_pools_dex(network="some example string", dex="some example string")
+    response = client.onchain.top_pools_dex(network="eth", dex="sushiswap")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3884,7 +3882,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.top_pools_dex(network="some example string", dex="some example string")
+    response = await async_client.onchain.top_pools_dex(network="eth", dex="sushiswap")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3953,7 +3951,7 @@ To query all the top pools based on the provided network
 
 ```python
 try:
-    response = client.onchain.top_pools_network(network="some example string")
+    response = client.onchain.top_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3963,7 +3961,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.top_pools_network(network="some example string")
+    response = await async_client.onchain.top_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4108,7 +4106,7 @@ To query the trending pools based on the provided network
 
 ```python
 try:
-    response = client.onchain.trending_pools_network(network="some example string")
+    response = client.onchain.trending_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4118,7 +4116,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.onchain.trending_pools_network(network="some example string")
+    response = await async_client.onchain.trending_pools_network(network="eth")
     # TODO: Handle 'response' of type Pool
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4190,7 +4188,7 @@ To query public companies' and governments' cryptocurrency holdings by entity ID
 
 ```python
 try:
-    response = client.public_treasury_api.public_treasury_entity(entity_id="some example string")
+    response = client.public_treasury_api.public_treasury_entity(entity_id="strategy")
     # TODO: Handle 'response' of type PublicTreasuryEntity
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4200,7 +4198,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.public_treasury_api.public_treasury_entity(entity_id="some example string")
+    response = await async_client.public_treasury_api.public_treasury_entity(entity_id="strategy")
     # TODO: Handle 'response' of type PublicTreasuryEntity
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4267,7 +4265,7 @@ To query historical cryptocurrency holdings chart of public companies and govern
 ```python
 try:
     response = client.public_treasury_api.public_treasury_entity_chart(
-        entity_id="some example string", coin_id="some example string", days="some example string"
+        entity_id="strategy", coin_id="bitcoin", days="365"
     )
     # TODO: Handle 'response' of type PublicTreasuryEntityChart
 except ApiError as e:
@@ -4279,7 +4277,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.public_treasury_api.public_treasury_entity_chart(
-        entity_id="some example string", coin_id="some example string", days="some example string"
+        entity_id="strategy", coin_id="bitcoin", days="365"
     )
     # TODO: Handle 'response' of type PublicTreasuryEntityChart
 except ApiError as e:
@@ -4323,7 +4321,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def public_treasury_transaction_history(*, entity_id: str = "strategy", per_page: int | None = None, page: int | None = None, order: Order6OrStr | None = None, coin_ids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> PublicTreasuryTransactionHistory</code></summary>
+<summary><code>def public_treasury_transaction_history(*, entity_id: str = "strategy", per_page: int | None = None, page: int | None = None, order: OrderPublicTreasuryTransactionHistoryOrStr | None = None, coin_ids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> PublicTreasuryTransactionHistory</code></summary>
 
 <dl>
 <dd>
@@ -4347,7 +4345,7 @@ To query public companies' and governments' cryptocurrency transaction history b
 
 ```python
 try:
-    response = client.public_treasury_api.public_treasury_transaction_history(entity_id="some example string")
+    response = client.public_treasury_api.public_treasury_transaction_history(entity_id="strategy")
     # TODO: Handle 'response' of type PublicTreasuryTransactionHistory
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4357,9 +4355,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.public_treasury_api.public_treasury_transaction_history(
-        entity_id="some example string"
-    )
+    response = await async_client.public_treasury_api.public_treasury_transaction_history(entity_id="strategy")
     # TODO: Handle 'response' of type PublicTreasuryTransactionHistory
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4378,7 +4374,7 @@ except ApiError as e:
 | <code>entity_id</code> | <code>str</code> | Public company or government entity ID. <br>*refers to /reference/entities-list.<br>**Default**: <code>"strategy"</code> |
 | <code>per_page</code> | <code>int \| None</code> | Total results per page. <br>Default value: 100 <br>Valid values: 1...250<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | Page through results. <br>Default value: 1<br>**Default**: <code>None</code> |
-| <code>order</code> | <code>[Order6OrStr](coin_gecko/models/enums/order6.py) \| None</code> | Sort order of transactions. <br>Default: `date_desc`<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[OrderPublicTreasuryTransactionHistoryOrStr](coin_gecko/models/enums/order_public_treasury_transaction_history.py) \| None</code> | Sort order of transactions. <br>Default: `date_desc`<br>**Default**: <code>None</code> |
 | <code>coin_ids</code> | <code>str \| None</code> | Filter transactions by coin IDs, comma-separated if querying more than 1 coin. <br>*refers to /reference/coins-list.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](coin_gecko/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -4582,7 +4578,7 @@ To query the prices of one or more coins by using their unique Coin API IDs, sym
 
 ```python
 try:
-    response = client.simple.simple_price(vs_currencies="some example string")
+    response = client.simple.simple_price(vs_currencies="usd")
     # TODO: Handle 'response' of type dict[str, SimplePrice]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4592,7 +4588,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.simple.simple_price(vs_currencies="some example string")
+    response = await async_client.simple.simple_price(vs_currencies="usd")
     # TODO: Handle 'response' of type dict[str, SimplePrice]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -4739,7 +4735,7 @@ To query one or more token prices by using their token contract addresses
 ```python
 try:
     response = client.simple.simple_token_price(
-        id_="some example string", contract_addresses="some example string", vs_currencies="some example string"
+        id_="ethereum", contract_addresses="0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", vs_currencies="usd"
     )
     # TODO: Handle 'response' of type dict[str, SimplePrice]
 except ApiError as e:
@@ -4751,7 +4747,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.simple.simple_token_price(
-        id_="some example string", contract_addresses="some example string", vs_currencies="some example string"
+        id_="ethereum", contract_addresses="0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", vs_currencies="usd"
     )
     # TODO: Handle 'response' of type dict[str, SimplePrice]
 except ApiError as e:

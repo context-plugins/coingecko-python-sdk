@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data2 import Data2, Data2Dict
+from .data_item import DataItem, DataItemDict
 
 
 class Item(SdkBaseModel):
@@ -40,7 +40,7 @@ class Item(SdkBaseModel):
     score: int
     """Coin trending rank (0-based)"""
 
-    data: Data2
+    data: DataItem
 
 
 class ItemDict(TypedDict):
@@ -55,4 +55,4 @@ class ItemDict(TypedDict):
     slug: str
     price_btc: float
     score: int
-    data: Data2Dict
+    data: DataItemDict

@@ -3,14 +3,20 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .community_data1 import CommunityData1, CommunityData1Dict
+from .community_data_with_telegram_channel_user_count import (
+    CommunityDataWithTelegramChannelUserCount,
+    CommunityDataWithTelegramChannelUserCountDict,
+)
 from .detail_platforms import DetailPlatforms, DetailPlatformsDict
-from .developer_data1 import DeveloperData1, DeveloperData1Dict
-from .image1 import Image1, Image1Dict
+from .developer_data_with_last4_weeks_commit_activity_series import (
+    DeveloperDataWithLast4WeeksCommitActivitySeries,
+    DeveloperDataWithLast4WeeksCommitActivitySeriesDict,
+)
+from .image_with_large import ImageWithLarge, ImageWithLargeDict
 from .links import Links, LinksDict
-from .market_data1 import MarketData1, MarketData1Dict
+from .market_data_with_total_value_locked import MarketDataWithTotalValueLocked, MarketDataWithTotalValueLockedDict
 from .status_update import StatusUpdate, StatusUpdateDict
-from .ticker1 import Ticker1, Ticker1Dict
+from .ticker_without_cost_to_move_up_usd import TickerWithoutCostToMoveUpUsd, TickerWithoutCostToMoveUpUsdDict
 
 
 class CoinsContractAddress(SdkBaseModel):
@@ -65,7 +71,7 @@ class CoinsContractAddress(SdkBaseModel):
     links: Links
     """Links"""
 
-    image: Image1
+    image: ImageWithLarge
     """Coin image URL"""
 
     country_origin: str
@@ -92,13 +98,13 @@ class CoinsContractAddress(SdkBaseModel):
     market_cap_rank_with_rehypothecated: int | None
     """Market cap rank including rehypothecated tokens"""
 
-    market_data: Optional[MarketData1] = UNSET
+    market_data: Optional[MarketDataWithTotalValueLocked] = UNSET
     """Market data"""
 
-    community_data: Optional[CommunityData1] = UNSET
+    community_data: Optional[CommunityDataWithTelegramChannelUserCount] = UNSET
     """Community data"""
 
-    developer_data: Optional[DeveloperData1] = UNSET
+    developer_data: Optional[DeveloperDataWithLast4WeeksCommitActivitySeries] = UNSET
     """Developer data"""
 
     status_updates: list[StatusUpdate]
@@ -107,7 +113,7 @@ class CoinsContractAddress(SdkBaseModel):
     last_updated: str
     """Last updated timestamp"""
 
-    tickers: Optional[list[Ticker1]] = UNSET
+    tickers: Optional[list[TickerWithoutCostToMoveUpUsd]] = UNSET
     """Tickers"""
 
 
@@ -129,7 +135,7 @@ class CoinsContractAddressDict(TypedDict):
     localization: NotRequired[dict[str, str]]
     description: dict[str, str]
     links: LinksDict
-    image: Image1Dict
+    image: ImageWithLargeDict
     country_origin: str
     genesis_date: str | None
     contract_address: str
@@ -138,9 +144,9 @@ class CoinsContractAddressDict(TypedDict):
     watchlist_portfolio_users: float
     market_cap_rank: int | None
     market_cap_rank_with_rehypothecated: int | None
-    market_data: NotRequired[MarketData1Dict]
-    community_data: NotRequired[CommunityData1Dict]
-    developer_data: NotRequired[DeveloperData1Dict]
+    market_data: NotRequired[MarketDataWithTotalValueLockedDict]
+    community_data: NotRequired[CommunityDataWithTelegramChannelUserCountDict]
+    developer_data: NotRequired[DeveloperDataWithLast4WeeksCommitActivitySeriesDict]
     status_updates: list[StatusUpdateDict]
     last_updated: str
-    tickers: NotRequired[list[Ticker1Dict]]
+    tickers: NotRequired[list[TickerWithoutCostToMoveUpUsdDict]]

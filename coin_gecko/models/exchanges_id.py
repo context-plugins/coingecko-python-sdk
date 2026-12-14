@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .status_update2 import StatusUpdate2, StatusUpdate2Dict
-from .ticker3 import Ticker3, Ticker3Dict
+from .status_update_exchanges_id import StatusUpdateExchangesId, StatusUpdateExchangesIdDict
+from .ticker_exchanges_id import TickerExchangesId, TickerExchangesIdDict
 
 
 class ExchangesId(SdkBaseModel):
@@ -74,10 +74,10 @@ class ExchangesId(SdkBaseModel):
     trade_volume_24h_btc: float
     """Exchange 24h trading volume in BTC"""
 
-    tickers: list[Ticker3]
+    tickers: list[TickerExchangesId]
     """Exchange tickers"""
 
-    status_updates: list[StatusUpdate2]
+    status_updates: list[StatusUpdateExchangesId]
     """Status updates"""
 
 
@@ -104,5 +104,5 @@ class ExchangesIdDict(TypedDict):
     coins: float
     pairs: float
     trade_volume_24h_btc: float
-    tickers: list[Ticker3Dict]
-    status_updates: list[StatusUpdate2Dict]
+    tickers: list[TickerExchangesIdDict]
+    status_updates: list[StatusUpdateExchangesIdDict]

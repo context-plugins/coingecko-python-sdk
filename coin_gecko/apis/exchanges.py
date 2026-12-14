@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,9 +20,9 @@ from ..core import (
 from ..models.coins_id_tickers import CoinsIdTickers
 from ..models.enums.days import Days, DaysOrStr
 from ..models.enums.dex_pair_format import DexPairFormatOrStr
-from ..models.enums.order3 import Order3OrStr
+from ..models.enums.order_exchanges_id_tickers import OrderExchangesIdTickersOrStr
 from ..models.enums.status import StatusOrStr
-from ..models.exchange1 import Exchange1
+from ..models.exchange_exchanges import ExchangeExchanges
 from ..models.exchange_rates import ExchangeRates
 from ..models.exchanges_id import ExchangesId
 from ..models.exchanges_list import ExchangesList
@@ -53,7 +54,7 @@ class Exchanges:
         per_page: float | None = None,
         page: float | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Exchange1]:
+    ) -> list[ExchangeExchanges]:
         """To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading
         volumes on CoinGecko
 
@@ -106,7 +107,7 @@ class Exchanges:
         include_exchange_logo: bool | None = None,
         page: float | None = None,
         depth: bool | None = None,
-        order: Order3OrStr | None = None,
+        order: OrderExchangesIdTickersOrStr | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> CoinsIdTickers:
@@ -191,7 +192,7 @@ class AsyncExchanges:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncExchangesWithRawResponse(client, server, auth)
 
-    async def exchange_rates(self, *, request_options: RequestOptionsOrDict | None = None) -> ExchangeRates:
+    async def exchange_rates(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> ExchangeRates:
         """To query BTC exchange rates with other currencies
 
         Args:
@@ -210,8 +211,8 @@ class AsyncExchanges:
         *,
         per_page: float | None = None,
         page: float | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Exchange1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ExchangeExchanges]:
         """To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading
         volumes on CoinGecko
 
@@ -235,7 +236,7 @@ class AsyncExchanges:
         *,
         id_: str = "binance",
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ExchangesId:
         """To query exchange's data (name, year established, country, etc.), exchange volume in BTC and top 100 tickers
         based on exchange's ID
@@ -266,9 +267,9 @@ class AsyncExchanges:
         include_exchange_logo: bool | None = None,
         page: float | None = None,
         depth: bool | None = None,
-        order: Order3OrStr | None = None,
+        order: OrderExchangesIdTickersOrStr | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CoinsIdTickers:
         """To query exchange's tickers based on exchange's ID
 
@@ -304,7 +305,11 @@ class AsyncExchanges:
         )
 
     async def exchanges_id_volume_chart(
-        self, *, id_: str = "binance", days: DaysOrStr = Days._1, request_options: RequestOptionsOrDict | None = None
+        self,
+        *,
+        id_: str = "binance",
+        days: DaysOrStr = Days._1,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[list[ExchangeVolumeChart]]:
         """To query the historical volume chart data with time in UNIX and trading volume data in BTC based on
         exchange's ID
@@ -326,7 +331,7 @@ class AsyncExchanges:
         )
 
     async def exchanges_list(
-        self, *, status: StatusOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, status: StatusOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[ExchangesList]:
         """To query all the supported exchanges with ID and name
 
@@ -374,7 +379,7 @@ class ExchangesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         per_page: float | None = None,
         page: float | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Exchange1], RawError]:
+    ) -> ApiResult[list[ExchangeExchanges], RawError]:
         """To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading
         volumes on CoinGecko
 
@@ -391,7 +396,7 @@ class ExchangesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/exchanges"),
             query_params=[param[float | None]("per_page", per_page), param[float | None]("page", page)],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=json_decoder[list[Exchange1]],
+            decoder=json_decoder[list[ExchangeExchanges]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -434,7 +439,7 @@ class ExchangesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         include_exchange_logo: bool | None = None,
         page: float | None = None,
         depth: bool | None = None,
-        order: Order3OrStr | None = None,
+        order: OrderExchangesIdTickersOrStr | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsIdTickers, RawError]:
@@ -464,7 +469,7 @@ class ExchangesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[bool | None]("include_exchange_logo", include_exchange_logo),
                 param[float | None]("page", page),
                 param[bool | None]("depth", depth),
-                param[Order3OrStr | None]("order", order),
+                param[OrderExchangesIdTickersOrStr | None]("order", order),
                 param[DexPairFormatOrStr | None]("dex_pair_format", dex_pair_format),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
@@ -524,7 +529,7 @@ class ExchangesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def exchange_rates(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ExchangeRates, RawError]:
         """To query BTC exchange rates with other currencies
 
@@ -548,8 +553,8 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         per_page: float | None = None,
         page: float | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Exchange1], RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ExchangeExchanges], RawError]:
         """To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading
         volumes on CoinGecko
 
@@ -566,7 +571,7 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/exchanges"),
             query_params=[param[float | None]("per_page", per_page), param[float | None]("page", page)],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
-            decoder=async_json_decoder[list[Exchange1]],
+            decoder=async_json_decoder[list[ExchangeExchanges]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -576,7 +581,7 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         id_: str = "binance",
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ExchangesId, RawError]:
         """To query exchange's data (name, year established, country, etc.), exchange volume in BTC and top 100 tickers
         based on exchange's ID
@@ -609,9 +614,9 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         include_exchange_logo: bool | None = None,
         page: float | None = None,
         depth: bool | None = None,
-        order: Order3OrStr | None = None,
+        order: OrderExchangesIdTickersOrStr | None = None,
         dex_pair_format: DexPairFormatOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CoinsIdTickers, RawError]:
         """To query exchange's tickers based on exchange's ID
 
@@ -639,7 +644,7 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[bool | None]("include_exchange_logo", include_exchange_logo),
                 param[float | None]("page", page),
                 param[bool | None]("depth", depth),
-                param[Order3OrStr | None]("order", order),
+                param[OrderExchangesIdTickersOrStr | None]("order", order),
                 param[DexPairFormatOrStr | None]("dex_pair_format", dex_pair_format),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
@@ -649,7 +654,11 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def exchanges_id_volume_chart(
-        self, *, id_: str = "binance", days: DaysOrStr = Days._1, request_options: RequestOptionsOrDict | None = None
+        self,
+        *,
+        id_: str = "binance",
+        days: DaysOrStr = Days._1,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[list[ExchangeVolumeChart]], RawError]:
         """To query the historical volume chart data with time in UNIX and trading volume data in BTC based on
         exchange's ID
@@ -675,7 +684,7 @@ class AsyncExchangesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def exchanges_list(
-        self, *, status: StatusOrStr | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, status: StatusOrStr | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[ExchangesList], RawError]:
         """To query all the supported exchanges with ID and name
 

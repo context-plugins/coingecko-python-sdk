@@ -1,7 +1,11 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
-ExchangeVolumeChart: TypeAlias = float | str
+from pydantic import Field
 
-ExchangeVolumeChartDict: TypeAlias = float | str
+from ...core import Unknown
+
+ExchangeVolumeChart: TypeAlias = Annotated[str | float | Unknown, Field(union_mode="left_to_right")]
+
+ExchangeVolumeChartDict: TypeAlias = str | float

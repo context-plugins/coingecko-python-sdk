@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -16,7 +17,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.order6 import Order6OrStr
+from ..models.enums.order_public_treasury_transaction_history import OrderPublicTreasuryTransactionHistoryOrStr
 from ..models.public_treasury_entity import PublicTreasuryEntity
 from ..models.public_treasury_entity_chart import PublicTreasuryEntityChart
 from ..models.public_treasury_transaction_history import PublicTreasuryTransactionHistory
@@ -101,7 +102,7 @@ class PublicTreasuryApi:
         entity_id: str = "strategy",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order6OrStr | None = None,
+        order: OrderPublicTreasuryTransactionHistoryOrStr | None = None,
         coin_ids: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> PublicTreasuryTransactionHistory:
@@ -148,7 +149,7 @@ class AsyncPublicTreasuryApi:
         entity_id: str = "strategy",
         holding_amount_change: str | None = None,
         holding_change_percentage: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublicTreasuryEntity:
         """To query public companies' and governments' cryptocurrency holdings by entity ID
 
@@ -182,7 +183,7 @@ class AsyncPublicTreasuryApi:
         coin_id: str = "bitcoin",
         days: str = "365",
         include_empty_intervals: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublicTreasuryEntityChart:
         """To query historical cryptocurrency holdings chart of public companies and governments by entity ID and coin
         ID
@@ -216,9 +217,9 @@ class AsyncPublicTreasuryApi:
         entity_id: str = "strategy",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order6OrStr | None = None,
+        order: OrderPublicTreasuryTransactionHistoryOrStr | None = None,
         coin_ids: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublicTreasuryTransactionHistory:
         """To query public companies' and governments' cryptocurrency transaction history by entity ID
 
@@ -316,7 +317,8 @@ class PublicTreasuryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default("/public_treasury/{entity_id}/{coin_id}/holding_chart"),
             path_params=[param[str]("entity_id", entity_id), param[str]("coin_id", coin_id)],
             query_params=[
-                param[str]("days", days), param[bool | None]("include_empty_intervals", include_empty_intervals)
+                param[str]("days", days),
+                param[bool | None]("include_empty_intervals", include_empty_intervals),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=json_decoder[PublicTreasuryEntityChart],
@@ -330,7 +332,7 @@ class PublicTreasuryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         entity_id: str = "strategy",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order6OrStr | None = None,
+        order: OrderPublicTreasuryTransactionHistoryOrStr | None = None,
         coin_ids: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasuryTransactionHistory, RawError]:
@@ -355,7 +357,7 @@ class PublicTreasuryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             query_params=[
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
-                param[Order6OrStr | None]("order", order),
+                param[OrderPublicTreasuryTransactionHistoryOrStr | None]("order", order),
                 param[str | None]("coin_ids", coin_ids),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
@@ -372,7 +374,7 @@ class AsyncPublicTreasuryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         entity_id: str = "strategy",
         holding_amount_change: str | None = None,
         holding_change_percentage: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasuryEntity, RawError]:
         """To query public companies' and governments' cryptocurrency holdings by entity ID
 
@@ -408,7 +410,7 @@ class AsyncPublicTreasuryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         coin_id: str = "bitcoin",
         days: str = "365",
         include_empty_intervals: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasuryEntityChart, RawError]:
         """To query historical cryptocurrency holdings chart of public companies and governments by entity ID and coin
         ID
@@ -428,7 +430,8 @@ class AsyncPublicTreasuryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default("/public_treasury/{entity_id}/{coin_id}/holding_chart"),
             path_params=[param[str]("entity_id", entity_id), param[str]("coin_id", coin_id)],
             query_params=[
-                param[str]("days", days), param[bool | None]("include_empty_intervals", include_empty_intervals)
+                param[str]("days", days),
+                param[bool | None]("include_empty_intervals", include_empty_intervals),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=async_json_decoder[PublicTreasuryEntityChart],
@@ -442,9 +445,9 @@ class AsyncPublicTreasuryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         entity_id: str = "strategy",
         per_page: int | None = None,
         page: int | None = None,
-        order: Order6OrStr | None = None,
+        order: OrderPublicTreasuryTransactionHistoryOrStr | None = None,
         coin_ids: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublicTreasuryTransactionHistory, RawError]:
         """To query public companies' and governments' cryptocurrency transaction history by entity ID
 
@@ -467,7 +470,7 @@ class AsyncPublicTreasuryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             query_params=[
                 param[int | None]("per_page", per_page),
                 param[int | None]("page", page),
-                param[Order6OrStr | None]("order", order),
+                param[OrderPublicTreasuryTransactionHistoryOrStr | None]("order", order),
                 param[str | None]("coin_ids", coin_ids),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),

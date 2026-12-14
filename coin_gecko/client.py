@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -25,9 +27,12 @@ from .core import (
     ApiKeyQueryScheme,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     RawClient,
     RetryOptionsOrDict,
-    no_auth,
+    SdkHook,
+    SdkHooksDict,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -39,14 +44,20 @@ class CoinGeckoClient(BaseCoinGeckoClient[RawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        header_auth: str | None = None,
-        query_auth: str | None = None,
+        header_auth: str | Callable[[], str] | None = None,
+        query_auth: str | Callable[[], str] | None = None,
     ) -> None:
-        super().__init__(base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "CoinGeckoClient/3.0.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -56,9 +67,21 @@ class CoinGeckoClient(BaseCoinGeckoClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if header_auth is None:
+            header_auth = os.environ.get("COIN_GECKO_HEADER_AUTH", "").strip() or None
+        if query_auth is None:
+            query_auth = os.environ.get("COIN_GECKO_QUERY_AUTH", "").strip() or None
         self._auth = AuthSchemes(
-            header_auth=ApiKeyHeaderScheme("x-cg-demo-api-key", header_auth) if header_auth is not None else no_auth,
-            query_auth=ApiKeyQueryScheme("x_cg_demo_api_key", query_auth) if query_auth is not None else no_auth,
+            header_auth=(
+                ApiKeyHeaderScheme("x-cg-demo-api-key", header_auth)
+                if header_auth is not None
+                else UnconfiguredAuthScheme("header_auth")
+            ),
+            query_auth=(
+                ApiKeyQueryScheme("x_cg_demo_api_key", query_auth)
+                if query_auth is not None
+                else UnconfiguredAuthScheme("query_auth")
+            ),
         )
 
     @cached_property

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .roi2 import Roi2, Roi2Dict
+from .roi_coins_market import RoiCoinsMarket, RoiCoinsMarketDict
 from .sparkline_in7_d import SparklineIn7D, SparklineIn7DDict
 
 
@@ -80,7 +80,7 @@ class CoinsMarket(SdkBaseModel):
     atl_date: RFC3339DateTime | None
     """All-time low date"""
 
-    roi: Roi2 | None
+    roi: RoiCoinsMarket | None
     """Return on investment data"""
 
     last_updated: RFC3339DateTime
@@ -139,7 +139,7 @@ class CoinsMarketDict(TypedDict):
     atl: float | None
     atl_change_percentage: float | None
     atl_date: RFC3339DateTime | None
-    roi: Roi2Dict | None
+    roi: RoiCoinsMarketDict | None
     last_updated: RFC3339DateTime
     market_cap_rank_with_rehypothecated: NotRequired[int | None]
     sparkline_in_7d: NotRequired[SparklineIn7DDict]

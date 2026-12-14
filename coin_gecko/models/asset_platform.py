@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .image3 import Image3, Image3Dict
+from .image_asset_platform import ImageAssetPlatform, ImageAssetPlatformDict
 
 
 class AssetPlatform(SdkBaseModel):
@@ -22,7 +22,7 @@ class AssetPlatform(SdkBaseModel):
     native_coin_id: str | None
     """Chain native coin ID"""
 
-    image: Image3
+    image: ImageAssetPlatform
     """Asset platform image URLs"""
 
 
@@ -32,4 +32,4 @@ class AssetPlatformDict(TypedDict):
     name: str
     shortname: str
     native_coin_id: str | None
-    image: Image3Dict
+    image: ImageAssetPlatformDict

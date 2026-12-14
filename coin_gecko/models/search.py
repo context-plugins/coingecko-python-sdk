@@ -14,7 +14,7 @@ from .nft import Nft, NftDict
 class Search(SdkBaseModel):
     coins: list[Coin]
     exchanges: list[Exchange]
-    icos: list[Any]
+    icos: list[dict[str, Any]]
     categories: list[Category]
     nfts: list[Nft]
 
@@ -22,6 +22,6 @@ class Search(SdkBaseModel):
 class SearchDict(TypedDict):
     coins: list[CoinDict]
     exchanges: list[ExchangeDict]
-    icos: list[Any]
+    icos: list[dict[str, Any]]
     categories: list[CategoryDict]
     nfts: list[NftDict]

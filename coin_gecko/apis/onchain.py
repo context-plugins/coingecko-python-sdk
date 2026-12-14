@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,10 +21,10 @@ from ..models.dexes_list import DexesList
 from ..models.enums.currency import CurrencyOrStr
 from ..models.enums.duration import DurationOrStr
 from ..models.enums.include import IncludeOrStr
-from ..models.enums.include2 import Include2OrStr
-from ..models.enums.include3 import Include3OrStr
+from ..models.enums.include_pool_token_info_contract_address import IncludePoolTokenInfoContractAddressOrStr
+from ..models.enums.include_tokens_info_recent_updated import IncludeTokensInfoRecentUpdatedOrStr
 from ..models.enums.sort import SortOrStr
-from ..models.enums.sort2 import Sort2OrStr
+from ..models.enums.sort_top_pools_contract_address import SortTopPoolsContractAddressOrStr
 from ..models.enums.timeframe import Timeframe, TimeframeOrStr
 from ..models.multi_pool_address_data import MultiPoolAddressData
 from ..models.multi_token_data import MultiTokenData
@@ -291,7 +292,7 @@ class Onchain:
         *,
         network: str = "solana",
         pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
-        include: Include2OrStr | None = None,
+        include: IncludePoolTokenInfoContractAddressOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> PoolTokensInfo:
         """To query pool metadata (base and quote token details, image, socials, websites, description, contract
@@ -525,7 +526,7 @@ class Onchain:
     def tokens_info_recent_updated(
         self,
         *,
-        include: Include3OrStr | None = None,
+        include: IncludeTokensInfoRecentUpdatedOrStr | None = None,
         network: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> TokenInfoRecentlyUpdated:
@@ -556,7 +557,7 @@ class Onchain:
         include: str | None = None,
         include_inactive_source: bool | None = None,
         page: int | None = None,
-        sort: Sort2OrStr | None = None,
+        sort: SortTopPoolsContractAddressOrStr | None = None,
         include_gt_community_data: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> Pool:
@@ -759,7 +760,7 @@ class AsyncOnchain:
         self._with_raw_response = AsyncOnchainWithRawResponse(client, server, auth)
 
     async def dexes_list(
-        self, *, network: str = "eth", page: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, network: str = "eth", page: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DexesList:
         """To query all the supported decentralized exchanges (DEXs) based on the provided network on GeckoTerminal
 
@@ -784,7 +785,7 @@ class AsyncOnchain:
         include: str | None = None,
         page: int | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query all the latest pools across all networks on GeckoTerminal
 
@@ -818,7 +819,7 @@ class AsyncOnchain:
         include: str | None = None,
         page: int | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query all the latest pools based on the provided network
 
@@ -848,7 +849,7 @@ class AsyncOnchain:
         )
 
     async def networks_list(
-        self, *, page: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, page: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NetworksList:
         """To retrieve a list of all supported networks on GeckoTerminal
 
@@ -875,7 +876,7 @@ class AsyncOnchain:
         include_24hr_price_change: bool | None = None,
         include_total_reserve_in_usd: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> OnchainSimplePrice:
         """To get token price based on the provided token contract address on a network
 
@@ -919,7 +920,7 @@ class AsyncOnchain:
         include: str | None = None,
         include_volume_breakdown: bool | None = None,
         include_composition: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PoolAddressData:
         """To query the specific pool based on the provided network and pool address
 
@@ -961,7 +962,7 @@ class AsyncOnchain:
         currency: CurrencyOrStr | None = None,
         token: str | None = None,
         include_empty_intervals: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Ohlcv:
         """To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the provided pool address on a
         network
@@ -1006,8 +1007,8 @@ class AsyncOnchain:
         *,
         network: str = "solana",
         pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
-        include: Include2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        include: IncludePoolTokenInfoContractAddressOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PoolTokensInfo:
         """To query pool metadata (base and quote token details, image, socials, websites, description, contract
         address, etc.) based on a provided pool contract address on a network
@@ -1037,7 +1038,7 @@ class AsyncOnchain:
         pool_address: str = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
         trade_volume_in_usd_greater_than: float | None = None,
         token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Trades:
         """To query the last 300 trades in the past 24 hours based on the provided pool address
 
@@ -1074,7 +1075,7 @@ class AsyncOnchain:
         include: str | None = None,
         include_volume_breakdown: bool | None = None,
         include_composition: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MultiPoolAddressData:
         """To query multiple pools based on the provided network and pool addresses
 
@@ -1111,7 +1112,7 @@ class AsyncOnchain:
         network: str | None = None,
         include: str | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PoolSearch:
         """To search for pools across all networks by pool address, token name, token symbol, or token contract address
 
@@ -1143,7 +1144,7 @@ class AsyncOnchain:
         include: IncludeOrStr | None = None,
         include_composition: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TokenData:
         """To query specific token data based on the provided token contract address on a network
 
@@ -1178,7 +1179,7 @@ class AsyncOnchain:
         *,
         network: str = "solana",
         address: str = "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TokenInfo:
         """To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, description, etc.) based on a
         provided token contract address on a network
@@ -1208,7 +1209,7 @@ class AsyncOnchain:
         include: IncludeOrStr | None = None,
         include_composition: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MultiTokenData:
         """To query multiple tokens data based on the provided token contract addresses on a network
 
@@ -1240,9 +1241,9 @@ class AsyncOnchain:
     async def tokens_info_recent_updated(
         self,
         *,
-        include: Include3OrStr | None = None,
+        include: IncludeTokensInfoRecentUpdatedOrStr | None = None,
         network: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TokenInfoRecentlyUpdated:
         """To query 100 most recently updated tokens info of a specific network or across all networks on GeckoTerminal
 
@@ -1271,9 +1272,9 @@ class AsyncOnchain:
         include: str | None = None,
         include_inactive_source: bool | None = None,
         page: int | None = None,
-        sort: Sort2OrStr | None = None,
+        sort: SortTopPoolsContractAddressOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query top pools based on the provided token contract address on a network
 
@@ -1317,7 +1318,7 @@ class AsyncOnchain:
         page: int | None = None,
         sort: SortOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query all the top pools based on the provided network and decentralized exchange (DEX)
 
@@ -1358,7 +1359,7 @@ class AsyncOnchain:
         page: int | None = None,
         sort: SortOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query all the top pools based on the provided network
 
@@ -1396,7 +1397,7 @@ class AsyncOnchain:
         page: int | None = None,
         duration: DurationOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query all the trending pools across all networks on GeckoTerminal
 
@@ -1433,7 +1434,7 @@ class AsyncOnchain:
         page: int | None = None,
         duration: DurationOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Pool:
         """To query the trending pools based on the provided network
 
@@ -1737,7 +1738,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         network: str = "solana",
         pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
-        include: Include2OrStr | None = None,
+        include: IncludePoolTokenInfoContractAddressOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[PoolTokensInfo, RawError]:
         """To query pool metadata (base and quote token details, image, socials, websites, description, contract
@@ -1756,7 +1757,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/onchain/networks/{network}/pools/{pool_address}/info"),
             path_params=[param[str]("network", network), param[str]("pool_address", pool_address)],
-            query_params=[param[Include2OrStr | None]("include", include)],
+            query_params=[param[IncludePoolTokenInfoContractAddressOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=json_decoder[PoolTokensInfo],
             error_mapper=raw_error_response,
@@ -1984,7 +1985,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
     def tokens_info_recent_updated(
         self,
         *,
-        include: Include3OrStr | None = None,
+        include: IncludeTokensInfoRecentUpdatedOrStr | None = None,
         network: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[TokenInfoRecentlyUpdated, RawError]:
@@ -2001,7 +2002,10 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default("/onchain/tokens/info_recently_updated"),
-            query_params=[param[Include3OrStr | None]("include", include), param[str | None]("network", network)],
+            query_params=[
+                param[IncludeTokensInfoRecentUpdatedOrStr | None]("include", include),
+                param[str | None]("network", network),
+            ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=json_decoder[TokenInfoRecentlyUpdated],
             error_mapper=raw_error_response,
@@ -2016,7 +2020,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         include: str | None = None,
         include_inactive_source: bool | None = None,
         page: int | None = None,
-        sort: Sort2OrStr | None = None,
+        sort: SortTopPoolsContractAddressOrStr | None = None,
         include_gt_community_data: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
@@ -2045,7 +2049,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("include", include),
                 param[bool | None]("include_inactive_source", include_inactive_source),
                 param[int | None]("page", page),
-                param[Sort2OrStr | None]("sort", sort),
+                param[SortTopPoolsContractAddressOrStr | None]("sort", sort),
                 param[bool | None]("include_gt_community_data", include_gt_community_data),
             ],
             auth_scheme=AnySchemes(self._auth.header_auth, self._auth.query_auth),
@@ -2220,7 +2224,7 @@ class OnchainWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
 class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def dexes_list(
-        self, *, network: str = "eth", page: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, network: str = "eth", page: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DexesList, RawError]:
         """To query all the supported decentralized exchanges (DEXs) based on the provided network on GeckoTerminal
 
@@ -2249,7 +2253,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: str | None = None,
         page: int | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query all the latest pools across all networks on GeckoTerminal
 
@@ -2285,7 +2289,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: str | None = None,
         page: int | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query all the latest pools based on the provided network
 
@@ -2317,7 +2321,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def networks_list(
-        self, *, page: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, page: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NetworksList, RawError]:
         """To retrieve a list of all supported networks on GeckoTerminal
 
@@ -2349,7 +2353,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include_24hr_price_change: bool | None = None,
         include_total_reserve_in_usd: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[OnchainSimplePrice, RawError]:
         """To get token price based on the provided token contract address on a network
 
@@ -2394,7 +2398,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: str | None = None,
         include_volume_breakdown: bool | None = None,
         include_composition: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PoolAddressData, RawError]:
         """To query the specific pool based on the provided network and pool address
 
@@ -2437,7 +2441,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         currency: CurrencyOrStr | None = None,
         token: str | None = None,
         include_empty_intervals: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Ohlcv, RawError]:
         """To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the provided pool address on a
         network
@@ -2486,8 +2490,8 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         network: str = "solana",
         pool_address: str = "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
-        include: Include2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        include: IncludePoolTokenInfoContractAddressOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PoolTokensInfo, RawError]:
         """To query pool metadata (base and quote token details, image, socials, websites, description, contract
         address, etc.) based on a provided pool contract address on a network
@@ -2505,7 +2509,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/onchain/networks/{network}/pools/{pool_address}/info"),
             path_params=[param[str]("network", network), param[str]("pool_address", pool_address)],
-            query_params=[param[Include2OrStr | None]("include", include)],
+            query_params=[param[IncludePoolTokenInfoContractAddressOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=async_json_decoder[PoolTokensInfo],
             error_mapper=raw_error_response,
@@ -2519,7 +2523,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         pool_address: str = "0x06da0fd433c1a5d7a4faa01111c044910a184553",
         trade_volume_in_usd_greater_than: float | None = None,
         token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Trades, RawError]:
         """To query the last 300 trades in the past 24 hours based on the provided pool address
 
@@ -2557,7 +2561,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: str | None = None,
         include_volume_breakdown: bool | None = None,
         include_composition: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MultiPoolAddressData, RawError]:
         """To query multiple pools based on the provided network and pool addresses
 
@@ -2595,7 +2599,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         network: str | None = None,
         include: str | None = None,
         page: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PoolSearch, RawError]:
         """To search for pools across all networks by pool address, token name, token symbol, or token contract address
 
@@ -2633,7 +2637,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: IncludeOrStr | None = None,
         include_composition: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TokenData, RawError]:
         """To query specific token data based on the provided token contract address on a network
 
@@ -2669,7 +2673,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         network: str = "solana",
         address: str = "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TokenInfo, RawError]:
         """To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, description, etc.) based on a
         provided token contract address on a network
@@ -2700,7 +2704,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: IncludeOrStr | None = None,
         include_composition: bool | None = None,
         include_inactive_source: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MultiTokenData, RawError]:
         """To query multiple tokens data based on the provided token contract addresses on a network
 
@@ -2733,9 +2737,9 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
     async def tokens_info_recent_updated(
         self,
         *,
-        include: Include3OrStr | None = None,
+        include: IncludeTokensInfoRecentUpdatedOrStr | None = None,
         network: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TokenInfoRecentlyUpdated, RawError]:
         """To query 100 most recently updated tokens info of a specific network or across all networks on GeckoTerminal
 
@@ -2750,7 +2754,10 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default("/onchain/tokens/info_recently_updated"),
-            query_params=[param[Include3OrStr | None]("include", include), param[str | None]("network", network)],
+            query_params=[
+                param[IncludeTokensInfoRecentUpdatedOrStr | None]("include", include),
+                param[str | None]("network", network),
+            ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
             decoder=async_json_decoder[TokenInfoRecentlyUpdated],
             error_mapper=raw_error_response,
@@ -2765,9 +2772,9 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include: str | None = None,
         include_inactive_source: bool | None = None,
         page: int | None = None,
-        sort: Sort2OrStr | None = None,
+        sort: SortTopPoolsContractAddressOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query top pools based on the provided token contract address on a network
 
@@ -2794,7 +2801,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("include", include),
                 param[bool | None]("include_inactive_source", include_inactive_source),
                 param[int | None]("page", page),
-                param[Sort2OrStr | None]("sort", sort),
+                param[SortTopPoolsContractAddressOrStr | None]("sort", sort),
                 param[bool | None]("include_gt_community_data", include_gt_community_data),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.header_auth, self._auth.query_auth),
@@ -2812,7 +2819,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         page: int | None = None,
         sort: SortOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query all the top pools based on the provided network and decentralized exchange (DEX)
 
@@ -2854,7 +2861,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         page: int | None = None,
         sort: SortOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query all the top pools based on the provided network
 
@@ -2894,7 +2901,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         page: int | None = None,
         duration: DurationOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query all the trending pools across all networks on GeckoTerminal
 
@@ -2933,7 +2940,7 @@ class AsyncOnchainWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         page: int | None = None,
         duration: DurationOrStr | None = None,
         include_gt_community_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Pool, RawError]:
         """To query the trending pools based on the provided network
 

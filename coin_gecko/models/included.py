@@ -4,16 +4,16 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .attributes1 import Attributes1, Attributes1Dict
+from .attributes_included import AttributesIncluded, AttributesIncludedDict
 
 
 class Included(SdkBaseModel):
     id: Optional[str] = UNSET
     type_: Optional[str] = Field(default=UNSET, alias="type")
-    attributes: Optional[Attributes1] = UNSET
+    attributes: Optional[AttributesIncluded] = UNSET
 
 
 class IncludedDict(TypedDict):
     id: NotRequired[str]
     type_: NotRequired[str]
-    attributes: NotRequired[Attributes1Dict]
+    attributes: NotRequired[AttributesIncludedDict]

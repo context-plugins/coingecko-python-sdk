@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -63,7 +64,7 @@ class AsyncGlobalApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncGlobalApiWithRawResponse(client, server, auth)
 
-    async def crypto_global(self, *, request_options: RequestOptionsOrDict | None = None) -> GlobalModel:
+    async def crypto_global(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> GlobalModel:
         """To query cryptocurrency global data including active cryptocurrencies, markets, total crypto market cap and
         etc
 
@@ -78,7 +79,7 @@ class AsyncGlobalApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.crypto_global(request_options=request_options))
 
-    async def global_defi(self, *, request_options: RequestOptionsOrDict | None = None) -> GlobalDeFi:
+    async def global_defi(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> GlobalDeFi:
         """To query top 100 cryptocurrency global decentralized finance (DeFi) data including DeFi market cap, trading
         volume
 
@@ -140,7 +141,7 @@ class GlobalApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncGlobalApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def crypto_global(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GlobalModel, RawError]:
         """To query cryptocurrency global data including active cryptocurrencies, markets, total crypto market cap and
         etc
@@ -161,7 +162,7 @@ class AsyncGlobalApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def global_defi(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GlobalDeFi, RawError]:
         """To query top 100 cryptocurrency global decentralized finance (DeFi) data including DeFi market cap, trading
         volume

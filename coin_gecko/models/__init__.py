@@ -4,34 +4,46 @@ from .ath import Ath, AthDict
 from .ath_change_percentage import AthChangePercentage, AthChangePercentageDict
 from .ath_date import AthDate, AthDateDict
 from .attributes import Attributes, AttributesDict
-from .attributes1 import Attributes1, Attributes1Dict
-from .attributes3 import Attributes3, Attributes3Dict
-from .attributes4 import Attributes4, Attributes4Dict
-from .attributes5 import Attributes5, Attributes5Dict
-from .attributes6 import Attributes6, Attributes6Dict
-from .attributes7 import Attributes7, Attributes7Dict
-from .attributes8 import Attributes8, Attributes8Dict
-from .attributes9 import Attributes9, Attributes9Dict
-from .attributes10 import Attributes10, Attributes10Dict
-from .attributes11 import Attributes11, Attributes11Dict
-from .attributes12 import Attributes12, Attributes12Dict
-from .attributes13 import Attributes13, Attributes13Dict
-from .attributes14 import Attributes14, Attributes14Dict
-from .attributes16 import Attributes16, Attributes16Dict
-from .attributes17 import Attributes17, Attributes17Dict
-from .attributes18 import Attributes18, Attributes18Dict
+from .attributes_data import AttributesData, AttributesDataDict
+from .attributes_data_dexes_list import AttributesDataDexesList, AttributesDataDexesListDict
+from .attributes_data_networks_list import AttributesDataNetworksList, AttributesDataNetworksListDict
+from .attributes_data_ohlcv import AttributesDataOhlcv, AttributesDataOhlcvDict
+from .attributes_data_onchain_simple_price import AttributesDataOnchainSimplePrice, AttributesDataOnchainSimplePriceDict
+from .attributes_data_pool import AttributesDataPool, AttributesDataPoolDict
+from .attributes_data_pool_search import AttributesDataPoolSearch, AttributesDataPoolSearchDict
+from .attributes_data_token_info_recently_updated import (
+    AttributesDataTokenInfoRecentlyUpdated,
+    AttributesDataTokenInfoRecentlyUpdatedDict,
+)
+from .attributes_included import AttributesIncluded, AttributesIncludedDict
+from .attributes_included_multi_token_data import AttributesIncludedMultiTokenData, AttributesIncludedMultiTokenDataDict
+from .attributes_included_pool_tokens_info import AttributesIncludedPoolTokensInfo, AttributesIncludedPoolTokensInfoDict
+from .attributes_included_token_data import AttributesIncludedTokenData, AttributesIncludedTokenDataDict
+from .attributes_included_token_info_recently_updated import (
+    AttributesIncludedTokenInfoRecentlyUpdated,
+    AttributesIncludedTokenInfoRecentlyUpdatedDict,
+)
+from .attributes_token_item import AttributesTokenItem, AttributesTokenItemDict
+from .attributes_with_symbol import AttributesWithSymbol, AttributesWithSymbolDict
+from .attributes_with_symbol_with_coingecko_asset_platform_id import (
+    AttributesWithSymbolWithCoingeckoAssetPlatformId,
+    AttributesWithSymbolWithCoingeckoAssetPlatformIdDict,
+)
 from .base import Base, BaseDict
 from .base_token import BaseToken, BaseTokenDict
 from .buy_volume_usd import BuyVolumeUsd, BuyVolumeUsdDict
 from .categories_detail import CategoriesDetail, CategoriesDetailDict
 from .categories_list import CategoriesList, CategoriesListDict
 from .category import Category, CategoryDict
-from .category1 import Category1, Category1Dict
-from .category2 import Category2, Category2Dict
+from .category_coins_categories import CategoryCoinsCategories, CategoryCoinsCategoriesDict
+from .category_trending_search import CategoryTrendingSearch, CategoryTrendingSearchDict
 from .code_additions_deletions4_weeks import CodeAdditionsDeletions4Weeks, CodeAdditionsDeletions4WeeksDict
-from .code_additions_deletions4_weeks1 import CodeAdditionsDeletions4Weeks1, CodeAdditionsDeletions4Weeks1Dict
+from .code_additions_deletions4_weeks_developer_data import (
+    CodeAdditionsDeletions4WeeksDeveloperData,
+    CodeAdditionsDeletions4WeeksDeveloperDataDict,
+)
 from .coin import Coin, CoinDict
-from .coin1 import Coin1, Coin1Dict
+from .coin_trending_search import CoinTrendingSearch, CoinTrendingSearchDict
 from .coins_contract_address import CoinsContractAddress, CoinsContractAddressDict
 from .coins_id import CoinsId, CoinsIdDict
 from .coins_id_history import CoinsIdHistory, CoinsIdHistoryDict
@@ -40,44 +52,56 @@ from .coins_list import CoinsList, CoinsListDict
 from .coins_market import CoinsMarket, CoinsMarketDict
 from .coins_market_chart import CoinsMarketChart, CoinsMarketChartDict
 from .community_data import CommunityData, CommunityDataDict
-from .community_data1 import CommunityData1, CommunityData1Dict
+from .community_data_with_telegram_channel_user_count import (
+    CommunityDataWithTelegramChannelUserCount,
+    CommunityDataWithTelegramChannelUserCountDict,
+)
 from .company import Company, CompanyDict
 from .company_treasury import CompanyTreasury, CompanyTreasuryDict
 from .content import Content, ContentDict
 from .converted_last import ConvertedLast, ConvertedLastDict
-from .converted_last1 import ConvertedLast1, ConvertedLast1Dict
-from .converted_last4 import ConvertedLast4, ConvertedLast4Dict
+from .converted_last_ticker import ConvertedLastTicker, ConvertedLastTickerDict
+from .converted_last_ticker_derivatives_exchanges_id import (
+    ConvertedLastTickerDerivativesExchangesId,
+    ConvertedLastTickerDerivativesExchangesIdDict,
+)
 from .converted_volume import ConvertedVolume, ConvertedVolumeDict
-from .converted_volume1 import ConvertedVolume1, ConvertedVolume1Dict
-from .converted_volume4 import ConvertedVolume4, ConvertedVolume4Dict
+from .converted_volume_ticker import ConvertedVolumeTicker, ConvertedVolumeTickerDict
+from .converted_volume_ticker_derivatives_exchanges_id import (
+    ConvertedVolumeTickerDerivativesExchangesId,
+    ConvertedVolumeTickerDerivativesExchangesIdDict,
+)
 from .data import Data, DataDict
-from .data1 import Data1, Data1Dict
-from .data2 import Data2, Data2Dict
-from .data3 import Data3, Data3Dict
-from .data4 import Data4, Data4Dict
-from .data5 import Data5, Data5Dict
-from .data8 import Data8, Data8Dict
-from .data9 import Data9, Data9Dict
-from .data10 import Data10, Data10Dict
-from .data12 import Data12, Data12Dict
-from .data21 import Data21, Data21Dict
-from .data26 import Data26, Data26Dict
-from .data31 import Data31, Data31Dict
-from .data32 import Data32, Data32Dict
-from .data33 import Data33, Data33Dict
+from .data_category import DataCategory, DataCategoryDict
+from .data_dexes_list import DataDexesList, DataDexesListDict
+from .data_global_de_fi import DataGlobalDeFi, DataGlobalDeFiDict
+from .data_item import DataItem, DataItemDict
+from .data_networks_list import DataNetworksList, DataNetworksListDict
+from .data_nft import DataNft, DataNftDict
+from .data_ohlcv import DataOhlcv, DataOhlcvDict
+from .data_onchain_simple_price import DataOnchainSimplePrice, DataOnchainSimplePriceDict
+from .data_pool import DataPool, DataPoolDict
+from .data_pool_search import DataPoolSearch, DataPoolSearchDict
+from .data_pool_tokens_info import DataPoolTokensInfo, DataPoolTokensInfoDict
+from .data_token_info_recently_updated import DataTokenInfoRecentlyUpdated, DataTokenInfoRecentlyUpdatedDict
+from .data_trades import DataTrades, DataTradesDict
+from .data_with_id import DataWithId, DataWithIdDict
 from .derivatives_exchange import DerivativesExchange, DerivativesExchangeDict
 from .derivatives_exchanges_id import DerivativesExchangesId, DerivativesExchangesIdDict
 from .derivatives_exchanges_list import DerivativesExchangesList, DerivativesExchangesListDict
 from .derivatives_ticker import DerivativesTicker, DerivativesTickerDict
 from .detail_platforms import DetailPlatforms, DetailPlatformsDict
-from .detail_platforms1 import DetailPlatforms1, DetailPlatforms1Dict
+from .detail_platforms_coins_id import DetailPlatformsCoinsId, DetailPlatformsCoinsIdDict
 from .developer_data import DeveloperData, DeveloperDataDict
-from .developer_data1 import DeveloperData1, DeveloperData1Dict
+from .developer_data_with_last4_weeks_commit_activity_series import (
+    DeveloperDataWithLast4WeeksCommitActivitySeries,
+    DeveloperDataWithLast4WeeksCommitActivitySeriesDict,
+)
 from .dex import Dex, DexDict
 from .dexes_list import DexesList, DexesListDict
 from .entities_list import EntitiesList, EntitiesListDict
 from .exchange import Exchange, ExchangeDict
-from .exchange1 import Exchange1, Exchange1Dict
+from .exchange_exchanges import ExchangeExchanges, ExchangeExchangesDict
 from .exchange_rates import ExchangeRates, ExchangeRatesDict
 from .exchanges_id import ExchangesId, ExchangesIdDict
 from .exchanges_list import ExchangesList, ExchangesListDict
@@ -101,50 +125,51 @@ from .holding_amount_change import HoldingAmountChange, HoldingAmountChangeDict
 from .holding_change_percentage import HoldingChangePercentage, HoldingChangePercentageDict
 from .ico_data import IcoData, IcoDataDict
 from .image import Image, ImageDict
-from .image1 import Image1, Image1Dict
-from .image3 import Image3, Image3Dict
-from .image4 import Image4, Image4Dict
-from .image5 import Image5, Image5Dict
-from .image6 import Image6, Image6Dict
+from .image_asset_platform import ImageAssetPlatform, ImageAssetPlatformDict
+from .image_attributes import ImageAttributes, ImageAttributesDict
+from .image_nft_data import ImageNftData, ImageNftDataDict
+from .image_project import ImageProject, ImageProjectDict
+from .image_with_large import ImageWithLarge, ImageWithLargeDict
 from .included import Included, IncludedDict
-from .included2 import Included2, Included2Dict
-from .included3 import Included3, Included3Dict
-from .included4 import Included4, Included4Dict
-from .included5 import Included5, Included5Dict
-from .included6 import Included6, Included6Dict
+from .included_multi_token_data import IncludedMultiTokenData, IncludedMultiTokenDataDict
+from .included_pool import IncludedPool, IncludedPoolDict
+from .included_pool_search import IncludedPoolSearch, IncludedPoolSearchDict
+from .included_pool_tokens_info import IncludedPoolTokensInfo, IncludedPoolTokensInfoDict
+from .included_token_data import IncludedTokenData, IncludedTokenDataDict
+from .included_token_info_recently_updated import IncludedTokenInfoRecentlyUpdated, IncludedTokenInfoRecentlyUpdatedDict
 from .item import Item, ItemDict
 from .launchpad_details import LaunchpadDetails, LaunchpadDetailsDict
 from .links import Links, LinksDict
-from .links2 import Links2, Links2Dict
-from .m5 import M5, M5Dict
+from .links_nft_data import LinksNftData, LinksNftDataDict
+from .m5_transactions import M5Transactions, M5TransactionsDict
 from .market import Market, MarketDict
-from .market1 import Market1, Market1Dict
-from .market3 import Market3, Market3Dict
 from .market_cap import MarketCap, MarketCapDict
 from .market_cap24_h_percentage_change import MarketCap24HPercentageChange, MarketCap24HPercentageChangeDict
 from .market_data import MarketData, MarketDataDict
-from .market_data1 import MarketData1, MarketData1Dict
+from .market_data_with_total_value_locked import MarketDataWithTotalValueLocked, MarketDataWithTotalValueLockedDict
+from .market_ticker import MarketTicker, MarketTickerDict
+from .market_ticker_exchanges_id import MarketTickerExchangesId, MarketTickerExchangesIdDict
 from .meta import Meta, MetaDict
 from .multi_pool_address_data import MultiPoolAddressData, MultiPoolAddressDataDict
 from .multi_token_data import MultiTokenData, MultiTokenDataDict
 from .net_buy_volume_usd import NetBuyVolumeUsd, NetBuyVolumeUsdDict
 from .network import Network, NetworkDict
 from .networks_list import NetworksList, NetworksListDict
+from .nf_ts_list import NfTsList, NfTsListDict
 from .nft import Nft, NftDict
-from .nft1 import Nft1, Nft1Dict
-from .nftdata import Nftdata, NftdataDict
-from .nfts_list import NftsList, NftsListDict
+from .nft_data import NftData, NftDataDict
+from .nft_trending_search import NftTrendingSearch, NftTrendingSearchDict
 from .ohlcv import Ohlcv, OhlcvDict
 from .onchain_simple_price import OnchainSimplePrice, OnchainSimplePriceDict
 from .ping_server import PingServer, PingServerDict
 from .pool import Pool, PoolDict
-from .pool2 import Pool2, Pool2Dict
 from .pool_address_data import PoolAddressData, PoolAddressDataDict
 from .pool_address_item import PoolAddressItem, PoolAddressItemDict
+from .pool_relationships import PoolRelationships, PoolRelationshipsDict
 from .pool_search import PoolSearch, PoolSearchDict
 from .pool_tokens_info import PoolTokensInfo, PoolTokensInfoDict
 from .price_change_percentage import PriceChangePercentage, PriceChangePercentageDict
-from .price_change_percentage1 import PriceChangePercentage1, PriceChangePercentage1Dict
+from .price_change_percentage_attributes import PriceChangePercentageAttributes, PriceChangePercentageAttributesDict
 from .project import Project, ProjectDict
 from .public_interest_stats import PublicInterestStats, PublicInterestStatsDict
 from .public_treasury_entity import PublicTreasuryEntity, PublicTreasuryEntityDict
@@ -154,24 +179,24 @@ from .quote import Quote, QuoteDict
 from .quote_token import QuoteToken, QuoteTokenDict
 from .rates import Rates, RatesDict
 from .relationships import Relationships, RelationshipsDict
-from .relationships1 import Relationships1, Relationships1Dict
-from .relationships2 import Relationships2, Relationships2Dict
-from .relationships3 import Relationships3, Relationships3Dict
-from .relationships4 import Relationships4, Relationships4Dict
-from .relationships6 import Relationships6, Relationships6Dict
+from .relationships_data import RelationshipsData, RelationshipsDataDict
+from .relationships_data_pool_tokens_info import RelationshipsDataPoolTokensInfo, RelationshipsDataPoolTokensInfoDict
+from .relationships_included import RelationshipsIncluded, RelationshipsIncludedDict
+from .relationships_token_item import RelationshipsTokenItem, RelationshipsTokenItemDict
+from .relationships_with_network import RelationshipsWithNetwork, RelationshipsWithNetworkDict
 from .repos_url import ReposUrl, ReposUrlDict
 from .roi import Roi, RoiDict
-from .roi2 import Roi2, Roi2Dict
+from .roi_coins_market import RoiCoinsMarket, RoiCoinsMarketDict
 from .search import Search, SearchDict
 from .sell_volume_usd import SellVolumeUsd, SellVolumeUsdDict
 from .simple_price import SimplePrice, SimplePriceDict
 from .sparkline_in7_d import SparklineIn7D, SparklineIn7DDict
 from .status_update import StatusUpdate, StatusUpdateDict
-from .status_update2 import StatusUpdate2, StatusUpdate2Dict
+from .status_update_exchanges_id import StatusUpdateExchangesId, StatusUpdateExchangesIdDict
 from .ticker import Ticker, TickerDict
-from .ticker1 import Ticker1, Ticker1Dict
-from .ticker3 import Ticker3, Ticker3Dict
-from .ticker4 import Ticker4, Ticker4Dict
+from .ticker_derivatives_exchanges_id import TickerDerivativesExchangesId, TickerDerivativesExchangesIdDict
+from .ticker_exchanges_id import TickerExchangesId, TickerExchangesIdDict
+from .ticker_without_cost_to_move_up_usd import TickerWithoutCostToMoveUpUsd, TickerWithoutCostToMoveUpUsdDict
 from .token import Token, TokenDict
 from .token_data import TokenData, TokenDataDict
 from .token_info import TokenInfo, TokenInfoDict
@@ -183,7 +208,7 @@ from .top_pools import TopPools, TopPoolsDict
 from .trades import Trades, TradesDict
 from .transaction import Transaction, TransactionDict
 from .transactions import Transactions, TransactionsDict
-from .transactions1 import Transactions1, Transactions1Dict
+from .transactions_attributes import TransactionsAttributes, TransactionsAttributesDict
 from .trending_search import TrendingSearch, TrendingSearchDict
 from .unions import (
     ExchangeVolumeChart,
@@ -197,8 +222,8 @@ from .version import Version, VersionDict
 from .volume24_h import Volume24H, Volume24HDict
 from .volume24_h_percentage_change import Volume24HPercentageChange, Volume24HPercentageChangeDict
 from .volume_usd import VolumeUsd, VolumeUsdDict
-from .volume_usd1 import VolumeUsd1, VolumeUsd1Dict
-from .volume_usd2 import VolumeUsd2, VolumeUsd2Dict
+from .volume_usd_attributes import VolumeUsdAttributes, VolumeUsdAttributesDict
+from .volume_usd_variant_oassus import VolumeUsdVariantOassus, VolumeUsdVariantOassusDict
 
 __all__ = [
     "enums",
@@ -212,39 +237,39 @@ __all__ = [
     "AthDateDict",
     "AthDict",
     "Attributes",
-    "Attributes1",
-    "Attributes10",
-    "Attributes10Dict",
-    "Attributes11",
-    "Attributes11Dict",
-    "Attributes12",
-    "Attributes12Dict",
-    "Attributes13",
-    "Attributes13Dict",
-    "Attributes14",
-    "Attributes14Dict",
-    "Attributes16",
-    "Attributes16Dict",
-    "Attributes17",
-    "Attributes17Dict",
-    "Attributes18",
-    "Attributes18Dict",
-    "Attributes1Dict",
-    "Attributes3",
-    "Attributes3Dict",
-    "Attributes4",
-    "Attributes4Dict",
-    "Attributes5",
-    "Attributes5Dict",
-    "Attributes6",
-    "Attributes6Dict",
-    "Attributes7",
-    "Attributes7Dict",
-    "Attributes8",
-    "Attributes8Dict",
-    "Attributes9",
-    "Attributes9Dict",
+    "AttributesData",
+    "AttributesDataDexesList",
+    "AttributesDataDexesListDict",
+    "AttributesDataDict",
+    "AttributesDataNetworksList",
+    "AttributesDataNetworksListDict",
+    "AttributesDataOhlcv",
+    "AttributesDataOhlcvDict",
+    "AttributesDataOnchainSimplePrice",
+    "AttributesDataOnchainSimplePriceDict",
+    "AttributesDataPool",
+    "AttributesDataPoolDict",
+    "AttributesDataPoolSearch",
+    "AttributesDataPoolSearchDict",
+    "AttributesDataTokenInfoRecentlyUpdated",
+    "AttributesDataTokenInfoRecentlyUpdatedDict",
     "AttributesDict",
+    "AttributesIncluded",
+    "AttributesIncludedDict",
+    "AttributesIncludedMultiTokenData",
+    "AttributesIncludedMultiTokenDataDict",
+    "AttributesIncludedPoolTokensInfo",
+    "AttributesIncludedPoolTokensInfoDict",
+    "AttributesIncludedTokenData",
+    "AttributesIncludedTokenDataDict",
+    "AttributesIncludedTokenInfoRecentlyUpdated",
+    "AttributesIncludedTokenInfoRecentlyUpdatedDict",
+    "AttributesTokenItem",
+    "AttributesTokenItemDict",
+    "AttributesWithSymbol",
+    "AttributesWithSymbolDict",
+    "AttributesWithSymbolWithCoingeckoAssetPlatformId",
+    "AttributesWithSymbolWithCoingeckoAssetPlatformIdDict",
     "Base",
     "BaseDict",
     "BaseToken",
@@ -256,19 +281,19 @@ __all__ = [
     "CategoriesList",
     "CategoriesListDict",
     "Category",
-    "Category1",
-    "Category1Dict",
-    "Category2",
-    "Category2Dict",
+    "CategoryCoinsCategories",
+    "CategoryCoinsCategoriesDict",
     "CategoryDict",
+    "CategoryTrendingSearch",
+    "CategoryTrendingSearchDict",
     "CodeAdditionsDeletions4Weeks",
-    "CodeAdditionsDeletions4Weeks1",
-    "CodeAdditionsDeletions4Weeks1Dict",
+    "CodeAdditionsDeletions4WeeksDeveloperData",
+    "CodeAdditionsDeletions4WeeksDeveloperDataDict",
     "CodeAdditionsDeletions4WeeksDict",
     "Coin",
-    "Coin1",
-    "Coin1Dict",
     "CoinDict",
+    "CoinTrendingSearch",
+    "CoinTrendingSearchDict",
     "CoinsContractAddress",
     "CoinsContractAddressDict",
     "CoinsId",
@@ -284,9 +309,9 @@ __all__ = [
     "CoinsMarketChartDict",
     "CoinsMarketDict",
     "CommunityData",
-    "CommunityData1",
-    "CommunityData1Dict",
     "CommunityDataDict",
+    "CommunityDataWithTelegramChannelUserCount",
+    "CommunityDataWithTelegramChannelUserCountDict",
     "Company",
     "CompanyDict",
     "CompanyTreasury",
@@ -294,47 +319,47 @@ __all__ = [
     "Content",
     "ContentDict",
     "ConvertedLast",
-    "ConvertedLast1",
-    "ConvertedLast1Dict",
-    "ConvertedLast4",
-    "ConvertedLast4Dict",
     "ConvertedLastDict",
+    "ConvertedLastTicker",
+    "ConvertedLastTickerDerivativesExchangesId",
+    "ConvertedLastTickerDerivativesExchangesIdDict",
+    "ConvertedLastTickerDict",
     "ConvertedVolume",
-    "ConvertedVolume1",
-    "ConvertedVolume1Dict",
-    "ConvertedVolume4",
-    "ConvertedVolume4Dict",
     "ConvertedVolumeDict",
+    "ConvertedVolumeTicker",
+    "ConvertedVolumeTickerDerivativesExchangesId",
+    "ConvertedVolumeTickerDerivativesExchangesIdDict",
+    "ConvertedVolumeTickerDict",
     "Data",
-    "Data1",
-    "Data10",
-    "Data10Dict",
-    "Data12",
-    "Data12Dict",
-    "Data1Dict",
-    "Data2",
-    "Data21",
-    "Data21Dict",
-    "Data26",
-    "Data26Dict",
-    "Data2Dict",
-    "Data3",
-    "Data31",
-    "Data31Dict",
-    "Data32",
-    "Data32Dict",
-    "Data33",
-    "Data33Dict",
-    "Data3Dict",
-    "Data4",
-    "Data4Dict",
-    "Data5",
-    "Data5Dict",
-    "Data8",
-    "Data8Dict",
-    "Data9",
-    "Data9Dict",
+    "DataCategory",
+    "DataCategoryDict",
+    "DataDexesList",
+    "DataDexesListDict",
     "DataDict",
+    "DataGlobalDeFi",
+    "DataGlobalDeFiDict",
+    "DataItem",
+    "DataItemDict",
+    "DataNetworksList",
+    "DataNetworksListDict",
+    "DataNft",
+    "DataNftDict",
+    "DataOhlcv",
+    "DataOhlcvDict",
+    "DataOnchainSimplePrice",
+    "DataOnchainSimplePriceDict",
+    "DataPool",
+    "DataPoolDict",
+    "DataPoolSearch",
+    "DataPoolSearchDict",
+    "DataPoolTokensInfo",
+    "DataPoolTokensInfoDict",
+    "DataTokenInfoRecentlyUpdated",
+    "DataTokenInfoRecentlyUpdatedDict",
+    "DataTrades",
+    "DataTradesDict",
+    "DataWithId",
+    "DataWithIdDict",
     "DerivativesExchange",
     "DerivativesExchangeDict",
     "DerivativesExchangesId",
@@ -344,13 +369,13 @@ __all__ = [
     "DerivativesTicker",
     "DerivativesTickerDict",
     "DetailPlatforms",
-    "DetailPlatforms1",
-    "DetailPlatforms1Dict",
+    "DetailPlatformsCoinsId",
+    "DetailPlatformsCoinsIdDict",
     "DetailPlatformsDict",
     "DeveloperData",
-    "DeveloperData1",
-    "DeveloperData1Dict",
     "DeveloperDataDict",
+    "DeveloperDataWithLast4WeeksCommitActivitySeries",
+    "DeveloperDataWithLast4WeeksCommitActivitySeriesDict",
     "Dex",
     "DexDict",
     "DexesList",
@@ -358,9 +383,9 @@ __all__ = [
     "EntitiesList",
     "EntitiesListDict",
     "Exchange",
-    "Exchange1",
-    "Exchange1Dict",
     "ExchangeDict",
+    "ExchangeExchanges",
+    "ExchangeExchangesDict",
     "ExchangeRates",
     "ExchangeRatesDict",
     "ExchangeVolumeChart",
@@ -408,29 +433,31 @@ __all__ = [
     "IcoData",
     "IcoDataDict",
     "Image",
-    "Image1",
-    "Image1Dict",
-    "Image3",
-    "Image3Dict",
-    "Image4",
-    "Image4Dict",
-    "Image5",
-    "Image5Dict",
-    "Image6",
-    "Image6Dict",
+    "ImageAssetPlatform",
+    "ImageAssetPlatformDict",
+    "ImageAttributes",
+    "ImageAttributesDict",
     "ImageDict",
+    "ImageNftData",
+    "ImageNftDataDict",
+    "ImageProject",
+    "ImageProjectDict",
+    "ImageWithLarge",
+    "ImageWithLargeDict",
     "Included",
-    "Included2",
-    "Included2Dict",
-    "Included3",
-    "Included3Dict",
-    "Included4",
-    "Included4Dict",
-    "Included5",
-    "Included5Dict",
-    "Included6",
-    "Included6Dict",
     "IncludedDict",
+    "IncludedMultiTokenData",
+    "IncludedMultiTokenDataDict",
+    "IncludedPool",
+    "IncludedPoolDict",
+    "IncludedPoolSearch",
+    "IncludedPoolSearchDict",
+    "IncludedPoolTokensInfo",
+    "IncludedPoolTokensInfoDict",
+    "IncludedTokenData",
+    "IncludedTokenDataDict",
+    "IncludedTokenInfoRecentlyUpdated",
+    "IncludedTokenInfoRecentlyUpdatedDict",
     "IsHoneypot",
     "IsHoneypotDict",
     "Item",
@@ -438,25 +465,25 @@ __all__ = [
     "LaunchpadDetails",
     "LaunchpadDetailsDict",
     "Links",
-    "Links2",
-    "Links2Dict",
     "LinksDict",
-    "M5",
-    "M5Dict",
+    "LinksNftData",
+    "LinksNftDataDict",
+    "M5Transactions",
+    "M5TransactionsDict",
     "Market",
-    "Market1",
-    "Market1Dict",
-    "Market3",
-    "Market3Dict",
     "MarketCap",
     "MarketCap24HPercentageChange",
     "MarketCap24HPercentageChangeDict",
     "MarketCapDict",
     "MarketData",
-    "MarketData1",
-    "MarketData1Dict",
     "MarketDataDict",
+    "MarketDataWithTotalValueLocked",
+    "MarketDataWithTotalValueLockedDict",
     "MarketDict",
+    "MarketTicker",
+    "MarketTickerDict",
+    "MarketTickerExchangesId",
+    "MarketTickerExchangesIdDict",
     "Meta",
     "MetaDict",
     "MultiPoolAddressData",
@@ -469,14 +496,14 @@ __all__ = [
     "NetworkDict",
     "NetworksList",
     "NetworksListDict",
+    "NfTsList",
+    "NfTsListDict",
     "Nft",
-    "Nft1",
-    "Nft1Dict",
+    "NftData",
+    "NftDataDict",
     "NftDict",
-    "Nftdata",
-    "NftdataDict",
-    "NftsList",
-    "NftsListDict",
+    "NftTrendingSearch",
+    "NftTrendingSearchDict",
     "Ohlcv",
     "OhlcvDict",
     "OnchainSimplePrice",
@@ -484,20 +511,20 @@ __all__ = [
     "PingServer",
     "PingServerDict",
     "Pool",
-    "Pool2",
-    "Pool2Dict",
     "PoolAddressData",
     "PoolAddressDataDict",
     "PoolAddressItem",
     "PoolAddressItemDict",
     "PoolDict",
+    "PoolRelationships",
+    "PoolRelationshipsDict",
     "PoolSearch",
     "PoolSearchDict",
     "PoolTokensInfo",
     "PoolTokensInfoDict",
     "PriceChangePercentage",
-    "PriceChangePercentage1",
-    "PriceChangePercentage1Dict",
+    "PriceChangePercentageAttributes",
+    "PriceChangePercentageAttributesDict",
     "PriceChangePercentageDict",
     "Project",
     "ProjectDict",
@@ -518,22 +545,22 @@ __all__ = [
     "Rates",
     "RatesDict",
     "Relationships",
-    "Relationships1",
-    "Relationships1Dict",
-    "Relationships2",
-    "Relationships2Dict",
-    "Relationships3",
-    "Relationships3Dict",
-    "Relationships4",
-    "Relationships4Dict",
-    "Relationships6",
-    "Relationships6Dict",
+    "RelationshipsData",
+    "RelationshipsDataDict",
+    "RelationshipsDataPoolTokensInfo",
+    "RelationshipsDataPoolTokensInfoDict",
     "RelationshipsDict",
+    "RelationshipsIncluded",
+    "RelationshipsIncludedDict",
+    "RelationshipsTokenItem",
+    "RelationshipsTokenItemDict",
+    "RelationshipsWithNetwork",
+    "RelationshipsWithNetworkDict",
     "ReposUrl",
     "ReposUrlDict",
     "Roi",
-    "Roi2",
-    "Roi2Dict",
+    "RoiCoinsMarket",
+    "RoiCoinsMarketDict",
     "RoiDict",
     "Search",
     "SearchDict",
@@ -544,17 +571,17 @@ __all__ = [
     "SparklineIn7D",
     "SparklineIn7DDict",
     "StatusUpdate",
-    "StatusUpdate2",
-    "StatusUpdate2Dict",
     "StatusUpdateDict",
+    "StatusUpdateExchangesId",
+    "StatusUpdateExchangesIdDict",
     "Ticker",
-    "Ticker1",
-    "Ticker1Dict",
-    "Ticker3",
-    "Ticker3Dict",
-    "Ticker4",
-    "Ticker4Dict",
+    "TickerDerivativesExchangesId",
+    "TickerDerivativesExchangesIdDict",
     "TickerDict",
+    "TickerExchangesId",
+    "TickerExchangesIdDict",
+    "TickerWithoutCostToMoveUpUsd",
+    "TickerWithoutCostToMoveUpUsdDict",
     "Token",
     "TokenData",
     "TokenDataDict",
@@ -576,8 +603,8 @@ __all__ = [
     "Transaction",
     "TransactionDict",
     "Transactions",
-    "Transactions1",
-    "Transactions1Dict",
+    "TransactionsAttributes",
+    "TransactionsAttributesDict",
     "TransactionsDict",
     "TrendingSearch",
     "TrendingSearchDict",
@@ -588,9 +615,9 @@ __all__ = [
     "Volume24HPercentageChange",
     "Volume24HPercentageChangeDict",
     "VolumeUsd",
-    "VolumeUsd1",
-    "VolumeUsd1Dict",
-    "VolumeUsd2",
-    "VolumeUsd2Dict",
+    "VolumeUsdAttributes",
+    "VolumeUsdAttributesDict",
     "VolumeUsdDict",
+    "VolumeUsdVariantOassus",
+    "VolumeUsdVariantOassusDict",
 ]

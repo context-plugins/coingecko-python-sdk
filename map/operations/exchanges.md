@@ -4,7 +4,7 @@
 
 Accessor: `client.exchanges` · Source: `coin_gecko/apis/exchanges.py` · 6 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.exchanges.exchange_rates
 
@@ -25,13 +25,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `header_auth` OR `query_auth`
 - **Signature**: `def exchanges(*, per_page: float | None = None, page: float | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `per_page` — query · `page` — query
-- **Returns (parsed)**: `list[Exchange1]`
-- **Returns (raw)**: `ApiResult[list[Exchange1], RawError]`
+- **Returns (parsed)**: `list[ExchangeExchanges]`
+- **Returns (raw)**: `ApiResult[list[ExchangeExchanges], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Exchange1` | `coin_gecko/models/exchange1.py` |
+| `ExchangeExchanges` | `coin_gecko/models/exchange_exchanges.py` |
 
 ### client.exchanges.exchanges_id
 
@@ -52,7 +52,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /exchanges/{id}/tickers`
 - **Auth**: `header_auth` OR `query_auth`
-- **Signature**: `def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: Order3OrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def exchanges_id_tickers(*, id_: str = "binance", coin_ids: str | None = None, include_exchange_logo: bool | None = None, page: float | None = None, depth: bool | None = None, order: OrderExchangesIdTickersOrStr | None = None, dex_pair_format: DexPairFormatOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `id_` — path `id` · `coin_ids` — query · `include_exchange_logo` — query · `page` — query · `depth` — query · `order` — query · `dex_pair_format` — query
 - **Returns (parsed)**: `CoinsIdTickers`
 - **Returns (raw)**: `ApiResult[CoinsIdTickers, RawError]`
@@ -60,7 +60,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Order3OrStr` | `coin_gecko/models/enums/order3.py` |
+| `OrderExchangesIdTickersOrStr` | `coin_gecko/models/enums/order_exchanges_id_tickers.py` |
 | `DexPairFormatOrStr` | `coin_gecko/models/enums/dex_pair_format.py` |
 | `CoinsIdTickers` | `coin_gecko/models/coins_id_tickers.py` |
 
